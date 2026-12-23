@@ -85,10 +85,7 @@
       border-bottom: 1px solid var(--gold-dim);
     }
 
-    .hero-copy {
-      display: grid;
-      gap: 22px;
-    }
+    .hero-copy { display: grid; gap: 22px; }
 
     .eyebrow {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -116,6 +113,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
+      align-items: center;
       margin-top: 6px;
     }
 
@@ -130,7 +128,10 @@
       text-transform: uppercase;
       border: 1px solid var(--gold);
       box-shadow: 0 0 36px rgba(219, 181, 74, 0.26);
+      cursor: pointer;
     }
+
+    .btn-gold:disabled { opacity: 0.6; cursor: wait; }
 
     .btn-line {
       padding: 15px 22px;
@@ -141,6 +142,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink);
+      cursor: pointer;
     }
 
     .btn-line:hover { border-color: var(--gold); color: var(--gold); }
@@ -228,10 +230,7 @@
       margin-bottom: 36px;
     }
 
-    h2 {
-      font-size: clamp(2rem, 4.4vw, 3.2rem);
-      font-weight: 400;
-    }
+    h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 400; }
 
     .sec-tag {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -336,11 +335,7 @@
       gap: 16px;
     }
 
-    .field {
-      display: grid;
-      gap: 8px;
-    }
-
+    .field { display: grid; gap: 8px; }
     .field.full { grid-column: 1 / -1; }
     .field.center-slot { grid-column: 2 / span 2; }
     .field[hidden] { display: none; }
@@ -377,6 +372,9 @@
       font-size: 12px;
       color: var(--muted);
     }
+
+    .inquiry-status.ok { color: #8fe3a1; }
+    .inquiry-status.err { color: #f08a8a; }
 
     .quote-banner {
       background: linear-gradient(120deg, rgba(219, 181, 74, 0.14), rgba(143, 29, 36, 0.18));
@@ -452,9 +450,9 @@
         Direct channels, clear economics, and a formal front door built for serious partners.
       </p>
       <div class="actions">
-        <a class="btn-gold" href="mailto:simonwahl.co@gmail.com?subject=Business%20Mail%20%E2%80%94%20Simon%20Wahl">Business Mail</a>
+        <a class="btn-gold" href="#private-inquiry">Private Access Inquiry</a>
         <a class="btn-line" href="https://calendar.app.google/BVHC9W6Tb44rycUR9" target="_blank" rel="noopener">Request Audience</a>
-        <a class="btn-line" href="#private-inquiry">Private Access Inquiry</a>
+        <button id="copy-mail-btn" type="button" class="btn-line">Copy simonwahl.co@gmail.com</button>
       </div>
     </div>
     <div class="portrait-frame">
@@ -469,7 +467,7 @@
   <div class="strip container">
     <div class="strip-item">
       <div class="label">Business Mail</div>
-      <div class="val"><a href="mailto:simonwahl.co@gmail.com">simonwahl.co@gmail.com</a></div>
+      <div class="val">simonwahl.co@gmail.com</div>
       <a class="sub-link" href="#private-inquiry">Private Access Inquiry →</a>
     </div>
     <div class="strip-item">
@@ -507,19 +505,19 @@
             <div class="num">02 / COMMERCIAL</div>
             <h3>Commercial Division</h3>
             <p>Separate unit for trade corridors, supply deals, licensing, and partner mandates.</p>
-            <a class="mail-link" href="mailto:simonwahl.co@gmail.com?subject=Commercial%20Division%20%E2%80%94%20Simon%20Wahl">Route to Commercial</a>
+            <a class="mail-link" href="#private-inquiry" data-channel="Commercial Division">Route to Commercial</a>
           </article>
           <article class="desk-card">
             <div class="num">03 / LEGAL</div>
             <h3>Legal &amp; Counsel</h3>
             <p>NDAs, deal terms, compliance checks, and formal notices before anything is signed.</p>
-            <a class="mail-link" href="mailto:simonwahl.co@gmail.com?subject=Legal%20%26%20Counsel%20%E2%80%94%20Simon%20Wahl">Route to Counsel</a>
+            <a class="mail-link" href="#private-inquiry" data-channel="Legal & Counsel">Route to Counsel</a>
           </article>
           <article class="desk-card">
             <div class="num">04 / PRESS</div>
             <h3>Press &amp; Record</h3>
             <p>Quotes, fact checks, and public clarifications.</p>
-            <a class="mail-link" href="mailto:simonwahl.co@gmail.com?subject=Press%20%26%20Record%20%E2%80%94%20Simon%20Wahl">Route to Press</a>
+            <a class="mail-link" href="#private-inquiry" data-channel="Press & Record">Route to Press</a>
           </article>
         </div>
       </div>
@@ -596,13 +594,15 @@
     <section id="private-inquiry">
       <div class="sec-head">
         <h2>Private Access Inquiry</h2>
-        <span class="sec-tag">Request Private Mail, Phone, or Snap</span>
+        <span class="sec-tag">Direct Dispatch</span>
       </div>
       <div class="inquiry-panel">
         <p style="color: var(--muted); max-width: 740px;">
-          Private email, phone numbers, and Snapchat are not listed publicly. Fill in the form below to send a clearance request to <strong style="color: var(--ink); font-weight: 400;">simonwahl.co@gmail.com</strong>.
+          Private email, phone numbers, and Snapchat are not listed publicly. Fill in the form below to dispatch a clearance request to
+          <strong style="color: var(--ink); font-weight: 400;">simonwahl.co@gmail.com</strong>.
         </p>
-        <form id="access-form" class="inquiry-form">
+
+        <form id="access-form" class="inquiry-form" novalidate>
           <div class="field">
             <label for="req-name">Full Name</label>
             <input id="req-name" name="name" type="text" required placeholder="Your name or company" />
@@ -617,6 +617,9 @@
               <option value="Private Mail">Private Mail</option>
               <option value="Phone Number">Phone Number</option>
               <option value="Snapchat">Snapchat</option>
+              <option value="Commercial Division">Commercial Division</option>
+              <option value="Legal & Counsel">Legal &amp; Counsel</option>
+              <option value="Press & Record">Press &amp; Record</option>
             </select>
           </div>
           <div class="field">
@@ -647,9 +650,10 @@
             <label for="req-note">Reason for Access</label>
             <textarea id="req-note" name="note" rows="3" required placeholder="Write a short note on why you need private contact."></textarea>
           </div>
+
           <div class="field full actions">
-            <button type="submit" class="btn-gold" style="cursor: pointer;">Send Access Request</button>
-            <span id="access-status" class="inquiry-status">Opens your mail app addressed to simonwahl.co@gmail.com.</span>
+            <button id="submit-btn" type="submit" class="btn-gold">Send Access Request</button>
+            <span id="access-status" class="inquiry-status" role="status" aria-live="polite">Ready.</span>
           </div>
         </form>
       </div>
@@ -733,48 +737,93 @@
 
   <footer class="container">
     <div>Simon Wahl</div>
-    <div><a href="mailto:simonwahl.co@gmail.com">simonwahl.co@gmail.com</a> • Linköping, Sweden</div>
+    <div>simonwahl.co@gmail.com • Linköping, Sweden</div>
   </footer>
 
   <script>
-    (function () {
+    (() => {
+      const WORKER_ENDPOINT = "https://simonwahl-inquiry.simonwahl.workers.dev/api/inquiry";
+      const MAIL = "simonwahl.co@gmail.com";
+
       const form = document.getElementById("access-form");
-      const status = document.getElementById("access-status");
-      const genderSelect = document.getElementById("req-gender");
-      const appearanceSlot = document.getElementById("appearance-slot");
-      const appearanceSelect = document.getElementById("req-appearance");
-      if (!form || !status || !genderSelect || !appearanceSlot || !appearanceSelect) return;
+      const submitBtn = document.getElementById("submit-btn");
+      const statusEl = document.getElementById("access-status");
+      const channelEl = document.getElementById("req-channel");
+      const genderEl = document.getElementById("req-gender");
+      const slotEl = document.getElementById("appearance-slot");
+      const appearanceEl = document.getElementById("req-appearance");
+      const copyBtn = document.getElementById("copy-mail-btn");
 
-      function syncAppearanceField() {
-        const isFemale = genderSelect.value === "Female";
-        appearanceSlot.hidden = !isFemale;
-        appearanceSelect.disabled = !isFemale;
-      }
+      const setStatus = (msg, kind = "") => {
+        statusEl.textContent = msg;
+        statusEl.className = kind ? `inquiry-status ${kind}` : "inquiry-status";
+      };
 
-      genderSelect.addEventListener("change", syncAppearanceField);
-      syncAppearanceField();
+      const syncAppearance = () => {
+        const show = genderEl.value === "Female";
+        slotEl.hidden = !show;
+        appearanceEl.disabled = !show;
+      };
 
-      form.addEventListener("submit", function (e) {
+      genderEl.addEventListener("change", syncAppearance);
+      syncAppearance();
+
+      document.querySelectorAll("[data-channel]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const ch = link.getAttribute("data-channel");
+          if (ch && channelEl) channelEl.value = ch;
+        });
+      });
+
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(MAIL);
+          setStatus(`Copied ${MAIL} to clipboard.`, "ok");
+        } catch {
+          setStatus(`Copy manually: ${MAIL}`, "err");
+        }
+      });
+
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById("req-name").value.trim();
-        const email = document.getElementById("req-email").value.trim();
-        const channel = document.getElementById("req-channel").value;
-        const gender = genderSelect.value;
-        const appearance = gender === "Female" ? appearanceSelect.value : "N/A";
-        const note = document.getElementById("req-note").value.trim();
 
-        const subject = encodeURIComponent("Private Access Inquiry — " + channel);
-        const body = encodeURIComponent(
-          "Full Name: " + name + "\n" +
-          "Return Mail: " + email + "\n" +
-          "Contact Channel: " + channel + "\n" +
-          "Gender: " + gender + "\n" +
-          (gender === "Female" ? "Visual Presentation Index: " + appearance + "\n" : "") +
-          "\nReason for Access:\n" + note
-        );
+        const payload = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          channel: form.channel.value,
+          gender: form.gender.value,
+          appearance: form.gender.value === "Female" ? form.appearance.value : "N/A",
+          note: form.note.value.trim()
+        };
 
-        status.textContent = "Opening mail dispatch to simonwahl.co@gmail.com…";
-        window.location.href = "mailto:simonwahl.co@gmail.com?subject=" + subject + "&body=" + body;
+        if (!payload.name || !payload.email || !payload.note) {
+          setStatus("Fill in name, return mail, and reason.", "err");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        setStatus("Dispatching request…");
+
+        try {
+          const res = await fetch(WORKER_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || `HTTP ${res.status}`);
+          }
+
+          setStatus(`Request sent to ${MAIL}.`, "ok");
+          form.reset();
+          syncAppearance();
+        } catch (err) {
+          setStatus(`Could not send (${err.message}). Copy ${MAIL} and send manually.`, "err");
+        } finally {
+          submitBtn.disabled = false;
+        }
       });
     })();
   </script>
