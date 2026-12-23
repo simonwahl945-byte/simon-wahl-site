@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href="data:," />
-  <title>Simon Wahl — Private Access Inquiry</title>
+  <title>Simon Wahl — Capital Allocation Desk</title>
   <style>
     :root {
-      --bg: #080a0e;
-      --panel: #10141c;
-      --panel-2: #0b0e14;
-      --line: #212938;
+      --bg: #07090d;
+      --panel: #0e1219;
+      --panel-2: #0a0d13;
+      --line: #1e2634;
       --line-focus: #6c7d9e;
       --text: #eef2f7;
-      --muted: #8c98ad;
+      --muted: #8d99ae;
       --accent: #e6ebf2;
-      --accent-ink: #080a0e;
+      --accent-ink: #07090d;
       --ok: #5ec28b;
       --err: #e06c75;
     }
@@ -29,7 +29,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 15% 0%, #172030 0%, var(--bg) 58%);
+      background: radial-gradient(circle at 18% 0%, #162032 0%, var(--bg) 58%);
       color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -39,14 +39,14 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 28px 18px;
+      padding: 32px 18px;
     }
 
     .shell {
       width: 100%;
-      max-width: 880px;
+      max-width: 920px;
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 290px 1fr;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -65,12 +65,11 @@
     }
 
     .portrait-wrap {
-      position: relative;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--line);
       aspect-ratio: 4 / 5;
-      background: #0d1118;
+      background: #0c1017;
     }
 
     .portrait-wrap img {
@@ -104,8 +103,8 @@
     }
 
     .meta-title {
-      font-size: 12px;
-      letter-spacing: 0.12em;
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
       margin: 0 0 6px;
@@ -115,7 +114,26 @@
       font-size: 13px;
       line-height: 1.5;
       color: var(--muted);
-      margin: 0;
+      margin: 0 0 14px;
+    }
+
+    .cal-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cal-link:hover {
+      border-color: var(--line-focus);
     }
 
     .main {
@@ -220,7 +238,7 @@
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .shell { grid-template-columns: 1fr; }
       .aside { border-right: 0; border-bottom: 1px solid var(--line); }
       .grid { grid-template-columns: 1fr; }
@@ -234,7 +252,7 @@
       <aside class="aside">
         <div>
           <div class="portrait-wrap">
-            <img id="portrait-img" src="./portrait-01.png" alt="Simon Wahl portrait" onerror="this.closest('.aside').style.display='none'" />
+            <img id="portrait-img" src="./portrait-01.png" alt="Simon Wahl" onerror="this.closest('.aside').style.display='none'" />
           </div>
           <div class="portrait-switch">
             <button type="button" class="portrait-btn" data-src="./portrait-01.png" aria-pressed="true">01</button>
@@ -243,12 +261,15 @@
         </div>
         <div>
           <p class="meta-title">simonwahl.se</p>
-          <p class="meta-copy">Capital allocation &amp; private correspondence desk.</p>
+          <p class="meta-copy">Capital allocation &amp; discretionary mandate intake. Free/busy windows exposed without event details.</p>
+          <a class="cal-link" href="https://calendar.app.google/BVHC9W6Tb44rycUR9" target="_blank" rel="noopener noreferrer">
+            Check Availability Window
+          </a>
         </div>
       </aside>
 
       <main class="main">
-        <p class="eyebrow">Desk</p>
+        <p class="eyebrow">Office of Simon Wahl</p>
         <h1>Private Access Inquiry</h1>
         <p class="sub">Direct dispatch to simonwahl.co@gmail.com</p>
 
@@ -331,13 +352,13 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         statusEl.className = "status ok";
         statusEl.textContent = "Inquiry dispatched.";
         form.reset();
       } catch (err) {
         statusEl.className = "status err";
-        statusEl.textContent = "Dispatch failed (" + err.message + ").";
+        statusEl.textContent = `Dispatch failed (${err.message}).`;
       } finally {
         submitBtn.disabled = false;
       }
