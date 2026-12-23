@@ -3,257 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="data:," />
   <title>Simon Wahl — Private Access Inquiry</title>
   <style>
     :root {
-      --bg: #090b0f;
-      --surface: #11151d;
-      --surface-2: #0d1017;
-      --border: #232a38;
-      --border-focus: #6b7a99;
+      --bg: #0c0f14;
+      --panel: #141922;
+      --line: #263042;
       --text: #eef2f7;
-      --muted: #8f9bb0;
-      --accent: #e6ebf2;
-      --accent-text: #090b0f;
-      --ok: #5ec28b;
-      --err: #e06c75;
+      --muted: #9aa6b8;
+      --accent: #e5e9f0;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at top, #151b26 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 32px 18px;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-
     .card {
       width: 100%;
-      max-width: 540px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
     }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .sub {
-      margin: 8px 0 26px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .grid .field {
-      margin-bottom: 0;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    .opt {
-      font-size: 11px;
-      opacity: 0.75;
-    }
-
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0e1219;
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
-      outline: none;
-      transition: border-color 0.15s ease;
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--border-focus);
-    }
-
-    textarea {
-      min-height: 118px;
-      resize: vertical;
-    }
-
+    textarea { min-height: 110px; resize: vertical; }
     button {
-      margin-top: 20px;
       width: 100%;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border: 0;
-      border-radius: 9px;
+      border-radius: 8px;
       background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
+      color: #0c0f14;
       font-weight: 600;
+      font-size: 14px;
       cursor: pointer;
-      transition: opacity 0.15s ease;
     }
-
-    button:hover:not(:disabled) {
-      opacity: 0.92;
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .status {
-      margin-top: 14px;
-      font-size: 13px;
-      min-height: 20px;
-      color: var(--muted);
-    }
-
-    .status.ok { color: var(--ok); }
-    .status.err { color: var(--err); }
-
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-      .card { padding: 24px 20px; }
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status { margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 20px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <main class="card">
-      <p class="eyebrow">simonwahl.se</p>
-      <h1>Private Access Inquiry</h1>
-      <p class="sub">Direct dispatch to simonwahl.co@gmail.com</p>
+  <main class="card">
+    <h1>Private Access Inquiry</h1>
+    <p class="sub">Direct dispatch to simonwahl.co@gmail.com</p>
 
-      <form id="inquiry-form" novalidate>
-        <div class="grid">
-          <div class="field full">
-            <label for="full_name">Full Name</label>
-            <input id="full_name" name="full_name" type="text" autocomplete="name" required />
-          </div>
+    <form id="inquiry-form">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" required />
+      </div>
 
-          <div class="field">
-            <label for="return_mail">Return Mail</label>
-            <input id="return_mail" name="return_mail" type="email" autocomplete="email" required />
-          </div>
+      <div class="field">
+        <label for="email">Return Mail</label>
+        <input id="email" name="email" type="email" required />
+      </div>
 
-          <div class="field">
-            <label for="contact_channel">Contact Channel</label>
-            <input id="contact_channel" name="contact_channel" type="text" placeholder="Email / Signal / Phone" />
-          </div>
+      <div class="field">
+        <label for="channel">Contact Channel (Email / Signal / Phone)</label>
+        <input id="channel" name="channel" type="text" />
+      </div>
 
-          <div class="field">
-            <label for="gender">Gender</label>
-            <select id="gender" name="gender">
-              <option value="">Select</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Non-binary">Non-binary</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
-          </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
 
-          <div class="field">
-            <label for="visual_index">
-              Visual Presentation Index
-              <span class="opt">Optional</span>
-            </label>
-            <input id="visual_index" name="visual_index" type="text" />
-          </div>
+      <div class="field">
+        <label for="visual">Visual Presentation Index (Optional)</label>
+        <input id="visual" name="visual" type="text" />
+      </div>
 
-          <div class="field full">
-            <label for="reason">Reason for Access</label>
-            <textarea id="reason" name="reason" required></textarea>
-          </div>
-        </div>
+      <div class="field">
+        <label for="reason">Reason for Access</label>
+        <textarea id="reason" name="reason" required></textarea>
+      </div>
 
-        <button type="submit" id="submit-btn">Send Inquiry</button>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </form>
-    </main>
-  </div>
+      <button type="submit" id="submit-btn">Send Inquiry</button>
+      <div id="status" role="status"></div>
+    </form>
+  </main>
 
   <script>
     const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
     const form = document.getElementById("inquiry-form");
     const statusEl = document.getElementById("status");
-    const submitBtn = document.getElementById("submit-btn");
+    const btn = document.getElementById("submit-btn");
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      statusEl.textContent = "Sending...";
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      submitBtn.disabled = true;
-      statusEl.className = "status";
-      statusEl.textContent = "Dispatching inquiry...";
+      const payload = Object.fromEntries(new FormData(form).entries());
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
+          body: JSON.stringify(payload),
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        statusEl.className = "status ok";
+        if (!res.ok) throw new Error("HTTP " + res.status);
         statusEl.textContent = "Inquiry dispatched.";
         form.reset();
       } catch (err) {
-        statusEl.className = "status err";
-        statusEl.textContent = `Dispatch failed (${err.message}).`;
+        statusEl.textContent = "Failed to send (" + err.message + ").";
       } finally {
-        submitBtn.disabled = false;
+        btn.disabled = false;
       }
     });
   </script>
