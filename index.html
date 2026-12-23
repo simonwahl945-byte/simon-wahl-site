@@ -16,7 +16,12 @@
       --crimson: #8f1d24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -337,14 +342,8 @@
     }
 
     .field.full { grid-column: 1 / -1; }
-
-    .field.center-slot {
-      grid-column: 2 / span 2;
-    }
-
-    .field[hidden] {
-      display: none;
-    }
+    .field.center-slot { grid-column: 2 / span 2; }
+    .field[hidden] { display: none; }
 
     .field label {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -419,15 +418,13 @@
     }
 
     @media (max-width: 1020px) {
-      .hero,
-      .desks-layout { grid-template-columns: 1fr; }
+      .hero, .desks-layout { grid-template-columns: 1fr; }
       .inquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field.center-slot { grid-column: 1 / -1; }
     }
 
     @media (max-width: 820px) {
-      .desk-grid,
-      .inquiry-form { grid-template-columns: 1fr; }
+      .desk-grid, .inquiry-form { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; gap: 8px; }
       .strip-item { border-right: 0; border-bottom: 1px solid var(--gold-dim); }
     }
@@ -461,7 +458,6 @@
       </div>
     </div>
     <div class="portrait-frame">
-      <!-- Bild 1: byt ut mot din lokala/hostade bildfil -->
       <img src="./portrait-02.png" alt="Simon Wahl portrait" />
       <div class="portrait-cap">
         <span>Linköping • Sovereign Record</span>
@@ -494,7 +490,6 @@
       </div>
       <div class="desks-layout">
         <div class="portrait-frame">
-          <!-- Bild 2: byt ut mot din andra lokala/hostade bildfil -->
           <img src="./portrait-01.png" alt="Simon Wahl" />
           <div class="portrait-cap">
             <span>Desk Portrait</span>
