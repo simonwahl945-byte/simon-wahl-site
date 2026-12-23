@@ -44,22 +44,32 @@
     .nav-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       font-family: ui-sans-serif, system-ui, sans-serif;
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
 
+    .nav-brand {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      justify-content: flex-end;
+      gap: 14px 20px;
       color: var(--muted);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
     }
 
     .nav-links a:hover { color: var(--gold); }
@@ -435,6 +445,20 @@
     }
 
     @media (max-width: 820px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 18px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 8px 14px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
       .desk-grid,
       .inquiry-form { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; gap: 8px; }
@@ -445,7 +469,7 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="#top">Simon Wahl</a>
+      <a href="#top" class="nav-brand">Simon Wahl</a>
       <div class="nav-links">
         <a href="#desks">Desks</a>
         <a href="#commercial-division">Commercial Division</a>
