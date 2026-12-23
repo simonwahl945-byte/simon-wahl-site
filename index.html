@@ -1,17 +1,32 @@
 export default {
   async fetch(request, env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN || "https://simonwahl.se";
+    const allowedOrigins = [
+      env.ALLOWED_ORIGIN,
+      "https://simonwahl.se",
+      "https://www.simonwahl.se"
+    ].filter(Boolean);
+
+    const requestOrigin = request.headers.get("Origin") || "";
+    const corsOrigin = allowedOrigins.includes(requestOrigin)
+      ? requestOrigin
+      : allowedOrigins[0] || "*";
+
     const corsHeaders = {
-      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Origin": corsOrigin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin"
     };
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
+
     if (request.method !== "POST") {
-      return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
+      return new Response(JSON.stringify({ error: "Method Not Allowed" }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
     }
 
     let body;
@@ -29,25 +44,29 @@ export default {
     const note = String(body.note || "").trim();
 
     if (!name || !email || !note) {
-      return new Response(JSON.stringify({ error: "Missing fields" }), {
+      return new Response(JSON.stringify({ error: "Missing required fields" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
 
     if (!env.RESEND_API_KEY) {
-      return new Response(JSON.stringify({ error: "Missing RESEND_API_KEY" }), {
+      return new Response(JSON.stringify({ error: "RESEND_API_KEY not configured" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
 
+    const channel = String(body.channel || "General").trim();
+    const gender = String(body.gender || "N/A").trim();
+    const appearance = String(body.appearance || "N/A").trim();
+
     const text = [
       `Name: ${name}`,
       `Email: ${email}`,
-      `Channel: ${String(body.channel || "N/A").trim()}`,
-      `Gender: ${String(body.gender || "N/A").trim()}`,
-      `Appearance: ${String(body.appearance || "N/A").trim()}`,
+      `Channel: ${channel}`,
+      `Gender: ${gender}`,
+      `Appearance: ${appearance}`,
       "",
       "Message:",
       note
@@ -63,14 +82,14 @@ export default {
         from: env.FROM_EMAIL || "onboarding@resend.dev",
         to: ["simonwahl.co@gmail.com"],
         reply_to: email,
-        subject: `Access Inquiry — ${String(body.channel || "General").trim()}`,
+        subject: `Access Inquiry - ${channel}`,
         text
       })
     });
 
     if (!resendRes.ok) {
       const details = await resendRes.text();
-      return new Response(JSON.stringify({ error: "Resend error", details }), {
+      return new Response(JSON.stringify({ error: "Resend dispatch failed", details }), {
         status: 502,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
