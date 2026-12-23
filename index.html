@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Simon Wahl — Inquiry</title>
+  <title>Simon Wahl — Private Access Inquiry</title>
   <style>
     :root {
-      --bg: #0c0d10;
-      --panel: #14161b;
-      --text: #eef0f4;
-      --muted: #9aa1ae;
-      --line: #282c36;
-      --accent: #e6e9ef;
-      --ok: #38b778;
-      --err: #e05a5a;
+      --bg: #0c0f14;
+      --panel: #141922;
+      --line: #263042;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --accent: #e5e9f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,7 +22,7 @@
       padding: 24px;
       background: var(--bg);
       color: var(--text);
-      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
     .card {
       width: 100%;
@@ -35,45 +33,32 @@
       padding: 28px;
     }
     h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
-    p.sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 8px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: #0e1219;
       color: var(--text);
-      font: inherit;
+      font-size: 14px;
     }
-    textarea { min-height: 120px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    textarea { min-height: 110px; resize: vertical; }
     button {
-      margin-top: 18px;
       width: 100%;
       padding: 12px 16px;
       border: 0;
       border-radius: 8px;
       background: var(--accent);
-      color: var(--bg);
-      font: 600 14px/1 inherit;
+      color: #0c0f14;
+      font-weight: 600;
+      font-size: 14px;
       cursor: pointer;
     }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status {
-      margin-top: 14px;
-      font-size: 13px;
-      min-height: 20px;
-      color: var(--muted);
-    }
-    .status.ok { color: var(--ok); }
-    .status.err { color: var(--err); }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    #status { margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 20px; }
   </style>
 </head>
 <body>
@@ -81,87 +66,72 @@
     <h1>Private Access Inquiry</h1>
     <p class="sub">Direct dispatch to simonwahl.co@gmail.com</p>
 
-    <form id="inquiry-form" novalidate>
-      <div class="grid">
-        <div>
-          <label for="name">Full Name</label>
-          <input id="name" name="name" type="text" required />
-        </div>
-        <div>
-          <label for="email">Return Mail</label>
-          <input id="email" name="email" type="email" required />
-        </div>
-        <div>
-          <label for="channel">Contact Channel</label>
-          <input id="channel" name="channel" type="text" placeholder="Email / Signal / Phone" />
-        </div>
-        <div>
-          <label for="gender">Gender</label>
-          <select id="gender" name="gender">
-            <option value="">Select</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="appearance">Visual Presentation Index</label>
-          <input id="appearance" name="appearance" type="text" placeholder="Optional" />
-        </div>
-        <div class="full">
-          <label for="note">Reason for Access</label>
-          <textarea id="note" name="note" required></textarea>
-        </div>
+    <form id="inquiry-form">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" required />
       </div>
-      <button id="submit-btn" type="submit">Send Inquiry</button>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <div class="field">
+        <label for="email">Return Mail</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+
+      <div class="field">
+        <label for="channel">Contact Channel (Email / Signal / Phone)</label>
+        <input id="channel" name="channel" type="text" />
+      </div>
+
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="visual">Visual Presentation Index (Optional)</label>
+        <input id="visual" name="visual" type="text" />
+      </div>
+
+      <div class="field">
+        <label for="reason">Reason for Access</label>
+        <textarea id="reason" name="reason" required></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn">Send Inquiry</button>
+      <div id="status" role="status"></div>
     </form>
   </main>
 
   <script>
-    const WORKER_ENDPOINT = "https://simonwahl.simonwahl945.workers.dev/api/inquiry";
-
+    const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
     const form = document.getElementById("inquiry-form");
-    const btn = document.getElementById("submit-btn");
     const statusEl = document.getElementById("status");
+    const btn = document.getElementById("submit-btn");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusEl.className = "status";
+      btn.disabled = true;
       statusEl.textContent = "Sending...";
 
-      const payload = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        channel: form.channel.value.trim(),
-        gender: form.gender.value.trim(),
-        appearance: form.appearance.value.trim(),
-        note: form.note.value.trim()
-      };
+      const payload = Object.fromEntries(new FormData(form).entries());
 
-      if (!payload.name || !payload.email || !payload.note) {
-        statusEl.className = "status err";
-        statusEl.textContent = "Fill in name, email, and reason.";
-        return;
-      }
-
-      btn.disabled = true;
       try {
-        const res = await fetch(WORKER_ENDPOINT, {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-        statusEl.className = "status ok";
+        if (!res.ok) throw new Error("HTTP " + res.status);
         statusEl.textContent = "Inquiry dispatched.";
         form.reset();
       } catch (err) {
-        statusEl.className = "status err";
-        statusEl.textContent = `Failed: ${err.message}`;
+        statusEl.textContent = "Failed to send (" + err.message + ").";
       } finally {
         btn.disabled = false;
       }
