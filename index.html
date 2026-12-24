@@ -68,7 +68,7 @@
     }
 
     html[data-theme="xmas"] nav {
-      background: rgba(6, 13, 10, 0.9);
+      background: rgba(6, 13, 10, 0.92);
     }
 
     .nav-inner {
@@ -117,21 +117,25 @@
       background: rgba(230, 193, 90, 0.12);
     }
 
-    /* Bildbaserad julgirlang i ren CSS (ingen SVG-orm) */
-    .garland-banner {
+    /* Genererad barr-/kott-/bär-girlang (canvas, inga bildfiler) */
+    .garland-strip {
       display: none;
       width: 100%;
-      height: 76px;
-      background-image:
-        linear-gradient(to bottom, rgba(6, 13, 10, 0.25), rgba(6, 13, 10, 0.85)),
-        var(--garland-img, none);
-      background-size: 100% 100%, cover;
-      background-position: center;
+      height: 54px;
+      overflow: hidden;
       border-bottom: 1px solid var(--gold-dim);
+      background: linear-gradient(180deg, rgba(6, 13, 10, 0.96), rgba(6, 13, 10, 0.35));
+      line-height: 0;
     }
 
-    html[data-theme="xmas"] .garland-banner.has-img {
+    html[data-theme="xmas"] .garland-strip {
       display: block;
+    }
+
+    .garland-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .portrait-garland {
@@ -140,19 +144,12 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 68px;
+      height: 60px;
       z-index: 3;
       pointer-events: none;
-      background-image:
-        linear-gradient(to bottom, rgba(6, 13, 10, 0.1), rgba(6, 13, 10, 0.72)),
-        var(--garland-img, none);
-      background-size: 100% 100%, cover;
-      background-position: center;
-      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
     }
 
-    html[data-theme="xmas"] .portrait-garland.has-img {
+    html[data-theme="xmas"] .portrait-garland {
       display: block;
     }
 
@@ -591,7 +588,9 @@
         <button id="theme-toggle" type="button" class="theme-toggle">Standard Mode</button>
       </div>
     </div>
-    <div class="garland-banner" aria-hidden="true"></div>
+    <div class="garland-strip" aria-hidden="true">
+      <canvas class="garland-canvas" data-garland="nav"></canvas>
+    </div>
   </nav>
 
   <header id="top" class="hero container">
@@ -607,7 +606,9 @@
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
-        <div class="portrait-garland" aria-hidden="true"></div>
+        <div class="portrait-garland" aria-hidden="true">
+          <canvas class="garland-canvas" data-garland="portrait-1"></canvas>
+        </div>
         <img
           src="./portrait-02.png"
           alt="Simon Wahl portrait"
@@ -646,7 +647,9 @@
       <div class="desks-layout">
         <div class="portrait-frame">
           <div class="portrait-media">
-            <div class="portrait-garland" aria-hidden="true"></div>
+            <div class="portrait-garland" aria-hidden="true">
+              <canvas class="garland-canvas" data-garland="portrait-2"></canvas>
+            </div>
             <img
               src="./portrait-01.png"
               alt="Simon Wahl"
@@ -900,32 +903,145 @@
 
   <script>
     (function () {
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function drawGarland(canvas, seedOffset) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const rand = seededRand(1337 + seedOffset * 97);
+        const midY = h * 0.34;
+        const step = 12;
+
+        // 1. Mörk kärna längs överkant så girlangen känns tät
+        ctx.lineCap = "round";
+        for (let x = -10; x <= w + 10; x += 8) {
+          const y = midY + Math.sin(x * 0.045) * 3.2;
+          ctx.fillStyle = "rgba(10, 36, 22, 0.9)";
+          ctx.beginPath();
+          ctx.ellipse(x, y, 16, 11 + rand() * 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Hundratals spretiga granbarr i lager (mörk -> ljus -> frost)
+        for (let x = -12; x <= w + 12; x += step * 0.32) {
+          const baseY = midY + Math.sin(x * 0.045) * 3.5 + (rand() - 0.5) * 7;
+          const needles = 7;
+          for (let i = 0; i < needles; i++) {
+            const angle = Math.PI * 0.08 + rand() * Math.PI * 0.84;
+            const len = 14 + rand() * (h * 0.42);
+            const ex = x + Math.cos(angle) * len * 0.88;
+            const ey = baseY + Math.sin(angle) * len;
+
+            const shade = rand();
+            if (shade < 0.36) ctx.strokeStyle = "#16462d";
+            else if (shade < 0.72) ctx.strokeStyle = "#266e46";
+            else if (shade < 0.9) ctx.strokeStyle = "#3c8f60";
+            else ctx.strokeStyle = "rgba(220, 236, 226, 0.72)"; // frostspets
+
+            ctx.lineWidth = shade > 0.9 ? 1.1 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(x, baseY);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+          }
+        }
+
+        // 3. Små kottar
+        for (let x = 36; x < w - 20; x += 118 + Math.round(rand() * 44)) {
+          const cy = midY + 9 + rand() * 11;
+          ctx.save();
+          ctx.translate(x, cy);
+          ctx.rotate((rand() - 0.5) * 0.7);
+          ctx.fillStyle = "#5a3922";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 7, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#b98a5b";
+          ctx.lineWidth = 0.9;
+          for (let r = -6; r <= 6; r += 3.5) {
+            ctx.beginPath();
+            ctx.arc(0, r, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 4. Röda bärkluster
+        for (let x = 24; x < w - 16; x += 82 + Math.round(rand() * 34)) {
+          const bx = x;
+          const by = midY + 8 + rand() * 12;
+          for (let b = 0; b < 4; b++) {
+            const ox = (rand() - 0.5) * 10;
+            const oy = (rand() - 0.5) * 8;
+            ctx.fillStyle = b % 2 === 0 ? "#c81d2a" : "#9c111c";
+            ctx.beginPath();
+            ctx.arc(bx + ox, by + oy, 3.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.45)";
+            ctx.beginPath();
+            ctx.arc(bx + ox - 1, by + oy - 1, 0.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 5. Varma små ljuspunkter
+        for (let x = 18; x < w - 10; x += 58 + Math.round(rand() * 28)) {
+          const lx = x;
+          const ly = midY + 6 + rand() * 16;
+          const grad = ctx.createRadialGradient(lx, ly, 0.5, lx, ly, 12);
+          grad.addColorStop(0, "rgba(255, 246, 200, 1)");
+          grad.addColorStop(0.28, "rgba(255, 204, 84, 0.78)");
+          grad.addColorStop(1, "rgba(255, 204, 84, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function renderAllGarlands() {
+        if (document.documentElement.getAttribute("data-theme") !== "xmas") return;
+        document.querySelectorAll(".garland-canvas").forEach(function (canvas, idx) {
+          drawGarland(canvas, idx + 1);
+        });
+      }
+
       const STORAGE_KEY = "simonwahl_theme";
-      const GARLAND_CANDIDATES = ["./garland.jpg", "./garland.png", "./garland.webp"];
       const toggleBtn = document.getElementById("theme-toggle");
-      const garlandEls = document.querySelectorAll(".garland-banner, .portrait-garland");
 
       function applyTheme(theme) {
         const isXmas = theme === "xmas";
         document.documentElement.setAttribute("data-theme", isXmas ? "xmas" : "default");
         if (toggleBtn) toggleBtn.textContent = isXmas ? "Standard Mode" : "Xmas Mode";
-      }
-
-      function probeGarland(index) {
-        if (index >= GARLAND_CANDIDATES.length) return;
-        const src = GARLAND_CANDIDATES[index];
-        const img = new Image();
-        img.onload = function () {
-          document.documentElement.style.setProperty("--garland-img", 'url("' + src + '")');
-          garlandEls.forEach(function (el) { el.classList.add("has-img"); });
-        };
-        img.onerror = function () { probeGarland(index + 1); };
-        img.src = src;
+        if (isXmas) requestAnimationFrame(renderAllGarlands);
       }
 
       const saved = localStorage.getItem(STORAGE_KEY);
       applyTheme(saved === "default" ? "default" : "xmas");
-      probeGarland(0);
+
+      let resizeTimer;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderAllGarlands, 120);
+      });
 
       if (toggleBtn) {
         toggleBtn.addEventListener("click", function () {
