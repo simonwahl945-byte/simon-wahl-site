@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="xmas">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,31 @@
       --gold: #dbb54a;
       --gold-dim: rgba(219, 181, 74, 0.28);
       --crimson: #8f1d24;
+      --glow-1: rgba(219, 181, 74, 0.18);
+      --glow-2: rgba(143, 29, 36, 0.22);
+      --glow-3: rgba(219, 181, 74, 0.11);
+      --btn-grad: linear-gradient(135deg, var(--gold), #a98122);
+      --btn-ink: #090705;
+      --quote-bg: linear-gradient(120deg, rgba(219, 181, 74, 0.14), rgba(143, 29, 36, 0.18));
+      --accent-soft: #e27a82;
+    }
+
+    html[data-theme="xmas"] {
+      --bg: #060d0a;
+      --panel: #0f1c16;
+      --panel-2: #182921;
+      --ink: #fbf6ec;
+      --muted: #c7d1c6;
+      --gold: #e6c15a;
+      --gold-dim: rgba(230, 193, 90, 0.34);
+      --crimson: #a8202a;
+      --glow-1: rgba(168, 32, 42, 0.24);
+      --glow-2: rgba(34, 110, 72, 0.30);
+      --glow-3: rgba(230, 193, 90, 0.16);
+      --btn-grad: linear-gradient(135deg, #a8202a, #6f1219);
+      --btn-ink: #fbf6ec;
+      --quote-bg: linear-gradient(120deg, rgba(168, 32, 42, 0.24), rgba(27, 88, 58, 0.26));
+      --accent-soft: #f2b866;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,13 +46,70 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(219, 181, 74, 0.18), transparent 44%),
-        radial-gradient(circle at 12% 38%, rgba(143, 29, 36, 0.22), transparent 42%),
-        radial-gradient(circle at 92% 72%, rgba(219, 181, 74, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 0%, var(--glow-1), transparent 44%),
+        radial-gradient(circle at 12% 38%, var(--glow-2), transparent 42%),
+        radial-gradient(circle at 92% 72%, var(--glow-3), transparent 45%),
         var(--bg);
       color: var(--ink);
       font-family: "Georgia", "Times New Roman", serif;
       line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Diskret julgirlang under nav i jultema */
+    .garland {
+      display: none;
+      height: 10px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--gold) 0 6px,
+          transparent 6px 28px,
+          #d6343f 28px 34px,
+          transparent 34px 56px,
+          #46b37a 56px 62px,
+          transparent 62px 84px
+        );
+      opacity: 0.72;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    html[data-theme="xmas"] .garland {
+      display: block;
+    }
+
+    /* Snöfall i jultema */
+    .snow-layer {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    html[data-theme="xmas"] .snow-layer {
+      display: block;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(251, 246, 236, 0.65);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      12% { opacity: 0.75; }
+      88% { opacity: 0.75; }
+      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flake { animation: none; display: none; }
     }
 
     a { color: inherit; text-decoration: none; }
@@ -39,6 +121,10 @@
       backdrop-filter: blur(12px);
       background: rgba(7, 6, 5, 0.85);
       border-bottom: 1px solid var(--gold-dim);
+    }
+
+    html[data-theme="xmas"] nav {
+      background: rgba(6, 13, 10, 0.88);
     }
 
     .nav-inner {
@@ -64,6 +150,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
+      align-items: center;
       gap: 14px 20px;
       color: var(--muted);
     }
@@ -73,6 +160,24 @@
     }
 
     .nav-links a:hover { color: var(--gold); }
+
+    .theme-toggle {
+      padding: 6px 12px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold);
+      background: rgba(230, 193, 90, 0.12);
+    }
 
     .container {
       max-width: 1180px;
@@ -103,6 +208,9 @@
       color: var(--gold);
     }
 
+    .xmas-only { display: none; }
+    html[data-theme="xmas"] .xmas-only { display: inline; }
+
     h1 {
       font-size: clamp(3.6rem, 10vw, 7.2rem);
       font-weight: 400;
@@ -127,15 +235,15 @@
 
     .btn-gold {
       padding: 15px 26px;
-      background: linear-gradient(135deg, var(--gold), #a98122);
-      color: #090705;
+      background: var(--btn-grad);
+      color: var(--btn-ink);
       font-family: ui-sans-serif, system-ui, sans-serif;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       border: 1px solid var(--gold);
-      box-shadow: 0 0 36px rgba(219, 181, 74, 0.26);
+      box-shadow: 0 0 36px rgba(219, 181, 74, 0.24);
     }
 
     .btn-gold:disabled {
@@ -146,7 +254,7 @@
     .btn-line {
       padding: 15px 22px;
       border: 1px solid var(--gold-dim);
-      background: rgba(18, 15, 12, 0.75);
+      background: var(--panel);
       font-family: ui-sans-serif, system-ui, sans-serif;
       font-size: 12px;
       letter-spacing: 0.14em;
@@ -375,7 +483,7 @@
     .field textarea {
       width: 100%;
       padding: 13px 14px;
-      background: rgba(7, 6, 5, 0.85);
+      background: var(--bg);
       border: 1px solid var(--gold-dim);
       color: var(--ink);
       font-family: "Georgia", serif;
@@ -396,10 +504,10 @@
     }
 
     .inquiry-status.ok { color: var(--gold); }
-    .inquiry-status.err { color: #e27a82; }
+    .inquiry-status.err { color: var(--accent-soft); }
 
     .quote-banner {
-      background: linear-gradient(120deg, rgba(219, 181, 74, 0.14), rgba(143, 29, 36, 0.18));
+      background: var(--quote-bg);
       border: 1px solid var(--gold-dim);
       padding: 44px 36px;
       font-size: clamp(1.35rem, 3vw, 2.2rem);
@@ -414,8 +522,8 @@
 
     .mini {
       padding: 20px 22px;
-      background: rgba(18, 15, 12, 0.72);
-      border: 1px solid rgba(219, 181, 74, 0.18);
+      background: var(--panel);
+      border: 1px solid var(--gold-dim);
     }
 
     .mini strong {
@@ -487,22 +595,35 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer" aria-hidden="true">
+    <span class="flake" style="left: 6%; font-size: 13px; animation-duration: 12s; animation-delay: -2s;">❄</span>
+    <span class="flake" style="left: 16%; font-size: 10px; animation-duration: 16s; animation-delay: -7s;">•</span>
+    <span class="flake" style="left: 29%; font-size: 14px; animation-duration: 14s; animation-delay: -4s;">❄</span>
+    <span class="flake" style="left: 42%; font-size: 11px; animation-duration: 18s; animation-delay: -11s;">•</span>
+    <span class="flake" style="left: 55%; font-size: 15px; animation-duration: 13s; animation-delay: -6s;">❄</span>
+    <span class="flake" style="left: 68%; font-size: 10px; animation-duration: 17s; animation-delay: -9s;">•</span>
+    <span class="flake" style="left: 81%; font-size: 13px; animation-duration: 15s; animation-delay: -3s;">❄</span>
+    <span class="flake" style="left: 92%; font-size: 11px; animation-duration: 19s; animation-delay: -12s;">•</span>
+  </div>
+
   <nav>
     <div class="nav-inner">
-      <a href="#top" class="nav-brand">Simon Wahl</a>
+      <a href="#top" class="nav-brand">Simon Wahl<span class="xmas-only"> ✦</span></a>
       <div class="nav-links">
         <a href="#desks">Desks</a>
         <a href="#commercial-division">Commercial Division</a>
         <a href="#doctrine">Doctrine</a>
         <a href="#private-inquiry">Access Inquiry</a>
         <a href="#protocol">Protocol</a>
+        <button id="theme-toggle" type="button" class="theme-toggle">Standard Mode</button>
       </div>
     </div>
+    <div class="garland" aria-hidden="true"></div>
   </nav>
 
   <header id="top" class="hero container">
     <div class="hero-copy">
-      <div class="eyebrow">Direct Command • Sovereign Channel</div>
+      <div class="eyebrow">Direct Command • Sovereign Channel<span class="xmas-only"> • Winter Edition</span></div>
       <h1>Simon Wahl</h1>
       <p class="lead">
         Direct channels, clear economics, and a formal front door built for serious partners.
@@ -520,7 +641,7 @@
         onerror="this.onerror=null;this.src='./portrait-01.png';"
       />
       <div class="portrait-cap">
-        <span>Linköping • Sovereign Record</span>
+        <span>Linköping • Sovereign Record<span class="xmas-only"> • Dec Dispatch</span></span>
         <span>01</span>
       </div>
     </div>
@@ -546,7 +667,7 @@
     <section id="desks">
       <div class="sec-head">
         <h2>Contact Desks</h2>
-        <span class="sec-tag">Direct Routing</span>
+        <span class="sec-tag">Direct Routing<span class="xmas-only"> • Holiday Hours Apply</span></span>
       </div>
       <div class="desks-layout">
         <div class="portrait-frame">
@@ -720,7 +841,7 @@
     </section>
 
     <div class="quote-banner">
-      “Authority is not announced in footnotes; it is felt in how little needs to be explained.”
+      “Authority is not announced in footnotes; it is felt in how little needs to be explained.”<span class="xmas-only"> — Season’s greetings.</span>
     </div>
 
     <section id="protocol">
@@ -796,11 +917,36 @@
   </main>
 
   <footer class="container">
-    <div>Simon Wahl</div>
+    <div>Simon Wahl<span class="xmas-only"> • God Jul</span></div>
     <div><a href="mailto:simonwahl.co@gmail.com">simonwahl.co@gmail.com</a> • Linköping, Sweden</div>
   </footer>
 
   <script>
+    (function () {
+      const STORAGE_KEY = "simonwahl_theme";
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        const isXmas = theme === "xmas";
+        document.documentElement.setAttribute("data-theme", isXmas ? "xmas" : "default");
+        if (toggleBtn) {
+          toggleBtn.textContent = isXmas ? "Standard Mode" : "Xmas Mode";
+        }
+      }
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      applyTheme(saved === "default" ? "default" : "xmas");
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          const current = document.documentElement.getAttribute("data-theme");
+          const next = current === "xmas" ? "default" : "xmas";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme(next);
+        });
+      }
+    })();
+
     (function () {
       const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
       const form = document.getElementById("access-form");
