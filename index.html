@@ -56,130 +56,6 @@
       overflow-x: hidden;
     }
 
-    /* Granslinga + ljusslinga under nav */
-    .garland-wrap {
-      display: none;
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(9, 26, 17, 0.96), rgba(6, 13, 10, 0.78));
-      border-bottom: 1px solid var(--gold-dim);
-      line-height: 0;
-    }
-
-    html[data-theme="xmas"] .garland-wrap {
-      display: block;
-    }
-
-    .garland-svg {
-      width: 100%;
-      min-width: 960px;
-      height: 54px;
-      display: block;
-    }
-
-    .bulb-glow {
-      animation: bulbPulse 2.8s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .bulb-glow.b2 { animation-delay: -0.9s; }
-    .bulb-glow.b3 { animation-delay: -1.8s; }
-
-    @keyframes bulbPulse {
-      0%, 100% { opacity: 0.58; filter: drop-shadow(0 0 3px currentColor); }
-      50% { opacity: 1; filter: drop-shadow(0 0 9px currentColor); }
-    }
-
-    /* Sidokanter med barr/ljus på desktop */
-    .edge-boughs {
-      display: none;
-      pointer-events: none;
-      position: fixed;
-      top: 62px;
-      bottom: 0;
-      width: 34px;
-      z-index: 12;
-      opacity: 0.52;
-    }
-
-    html[data-theme="xmas"] .edge-boughs {
-      display: block;
-    }
-
-    .edge-boughs.left { left: 0; }
-    .edge-boughs.right { right: 0; transform: scaleX(-1); }
-
-    .edge-boughs::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0 18px,
-          rgba(35, 112, 72, 0.42) 18px 22px,
-          transparent 22px 44px
-        );
-      mask-image: linear-gradient(to right, #000 0%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 100%);
-    }
-
-    .edge-dots {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 8px 14px, #ffd466 0 2.5px, transparent 3px),
-        radial-gradient(circle at 14px 48px, #e33b46 0 2.5px, transparent 3px),
-        radial-gradient(circle at 7px 86px, #7ce0a8 0 2px, transparent 2.6px);
-      background-size: 26px 112px;
-      animation: edgeTwinkle 3.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes edgeTwinkle {
-      0% { opacity: 0.45; }
-      100% { opacity: 0.95; }
-    }
-
-    @media (max-width: 1280px) {
-      html[data-theme="xmas"] .edge-boughs { display: none; }
-    }
-
-    /* Snöfall i jultema */
-    .snow-layer {
-      display: none;
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      overflow: hidden;
-    }
-
-    html[data-theme="xmas"] .snow-layer {
-      display: block;
-    }
-
-    .flake {
-      position: absolute;
-      top: -12px;
-      color: rgba(251, 246, 236, 0.65);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      animation: fall linear infinite;
-      user-select: none;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
-      12% { opacity: 0.75; }
-      88% { opacity: 0.75; }
-      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .flake, .bulb-glow, .edge-dots { animation: none; }
-    }
-
     a { color: inherit; text-decoration: none; }
 
     nav {
@@ -209,10 +85,7 @@
       text-transform: uppercase;
     }
 
-    .nav-brand {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .nav-brand { white-space: nowrap; flex-shrink: 0; }
 
     .nav-links {
       display: flex;
@@ -223,10 +96,7 @@
       color: var(--muted);
     }
 
-    .nav-links a {
-      white-space: nowrap;
-    }
-
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--gold); }
 
     .theme-toggle {
@@ -247,6 +117,80 @@
       background: rgba(230, 193, 90, 0.12);
     }
 
+    /* Bildbaserad julgirlang i ren CSS (ingen SVG-orm) */
+    .garland-banner {
+      display: none;
+      width: 100%;
+      height: 76px;
+      background-image:
+        linear-gradient(to bottom, rgba(6, 13, 10, 0.25), rgba(6, 13, 10, 0.85)),
+        var(--garland-img, none);
+      background-size: 100% 100%, cover;
+      background-position: center;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    html[data-theme="xmas"] .garland-banner.has-img {
+      display: block;
+    }
+
+    .portrait-garland {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      z-index: 3;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to bottom, rgba(6, 13, 10, 0.1), rgba(6, 13, 10, 0.72)),
+        var(--garland-img, none);
+      background-size: 100% 100%, cover;
+      background-position: center;
+      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    }
+
+    html[data-theme="xmas"] .portrait-garland.has-img {
+      display: block;
+    }
+
+    /* Snöfall */
+    .snow-layer {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    html[data-theme="xmas"] .snow-layer { display: block; }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(251, 246, 236, 0.65);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      12% { opacity: 0.75; }
+      88% { opacity: 0.75; }
+      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flake { animation: none; display: none; }
+    }
+
+    .xmas-only { display: none; }
+    html[data-theme="xmas"] .xmas-only { display: inline; }
+
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -263,10 +207,7 @@
       border-bottom: 1px solid var(--gold-dim);
     }
 
-    .hero-copy {
-      display: grid;
-      gap: 22px;
-    }
+    .hero-copy { display: grid; gap: 22px; }
 
     .eyebrow {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -275,9 +216,6 @@
       text-transform: uppercase;
       color: var(--gold);
     }
-
-    .xmas-only { display: none; }
-    html[data-theme="xmas"] .xmas-only { display: inline; }
 
     h1 {
       font-size: clamp(3.6rem, 10vw, 7.2rem);
@@ -314,10 +252,7 @@
       box-shadow: 0 0 36px rgba(219, 181, 74, 0.24);
     }
 
-    .btn-gold:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-line {
       padding: 15px 22px;
@@ -340,10 +275,7 @@
       box-shadow: 0 0 54px rgba(219, 181, 74, 0.12);
     }
 
-    .portrait-media {
-      position: relative;
-      overflow: hidden;
-    }
+    .portrait-media { position: relative; overflow: hidden; }
 
     .portrait-frame img {
       width: 100%;
@@ -352,34 +284,6 @@
       object-position: center 20%;
       display: block;
       filter: contrast(1.06) saturate(0.92);
-    }
-
-    /* Granslinga + ljusslinga ovanpå bilderna */
-    .img-bough-overlay {
-      display: none;
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-    }
-
-    html[data-theme="xmas"] .img-bough-overlay {
-      display: block;
-    }
-
-    .img-bough-svg {
-      width: 100%;
-      height: 82px;
-      display: block;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
-    }
-
-    .img-vignette {
-      position: absolute;
-      inset: 0;
-      box-shadow:
-        inset 0 0 28px rgba(6, 13, 10, 0.55),
-        inset 0 18px 28px rgba(13, 44, 29, 0.35);
     }
 
     .portrait-cap {
@@ -402,11 +306,7 @@
       border-bottom: 1px solid var(--gold-dim);
     }
 
-    .strip-item {
-      padding: 26px 24px;
-      border-right: 1px solid var(--gold-dim);
-    }
-
+    .strip-item { padding: 26px 24px; border-right: 1px solid var(--gold-dim); }
     .strip-item:last-child { border-right: 0; }
 
     .label {
@@ -434,10 +334,7 @@
 
     .sub-link:hover { color: var(--gold); border-color: var(--gold); }
 
-    section {
-      padding: 88px 0;
-      border-bottom: 1px solid var(--gold-dim);
-    }
+    section { padding: 88px 0; border-bottom: 1px solid var(--gold-dim); }
 
     .sec-head {
       display: flex;
@@ -448,10 +345,7 @@
       margin-bottom: 36px;
     }
 
-    h2 {
-      font-size: clamp(2rem, 4.4vw, 3.2rem);
-      font-weight: 400;
-    }
+    h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 400; }
 
     .sec-tag {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -488,18 +382,12 @@
     html[data-theme="xmas"] .card::before {
       content: "";
       position: absolute;
-      top: -1px;
-      left: 14px;
-      right: 14px;
-      height: 3px;
-      background: repeating-linear-gradient(
-        90deg,
-        #2b7a50 0 12px,
-        #d6343f 12px 17px,
-        #2b7a50 17px 29px,
-        #e6c15a 29px 34px
-      );
-      opacity: 0.85;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
     }
 
     .desk-card h3 { font-size: 1.25rem; font-weight: 400; }
@@ -576,20 +464,10 @@
       gap: 16px;
     }
 
-    .field {
-      display: grid;
-      gap: 8px;
-    }
-
+    .field { display: grid; gap: 8px; }
     .field.full { grid-column: 1 / -1; }
-
-    .field.center-slot {
-      grid-column: 2 / span 2;
-    }
-
-    .field[hidden] {
-      display: none;
-    }
+    .field.center-slot { grid-column: 2 / span 2; }
+    .field[hidden] { display: none; }
 
     .field label {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -613,10 +491,7 @@
 
     .field input:focus,
     .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    .field textarea:focus { outline: none; border-color: var(--gold); }
 
     .inquiry-status {
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -647,13 +522,7 @@
       border: 1px solid var(--gold-dim);
     }
 
-    .mini strong {
-      display: block;
-      color: var(--gold);
-      font-weight: 400;
-      margin-bottom: 4px;
-    }
-
+    .mini strong { display: block; color: var(--gold); font-weight: 400; margin-bottom: 4px; }
     .mini span { color: var(--muted); font-size: 0.9rem; }
 
     footer {
@@ -667,8 +536,7 @@
     }
 
     @media (max-width: 1020px) {
-      .hero,
-      .desks-layout { grid-template-columns: 1fr; }
+      .hero, .desks-layout { grid-template-columns: 1fr; }
       .inquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field.center-slot { grid-column: 1 / -1; }
     }
@@ -689,36 +557,17 @@
         letter-spacing: 0.14em;
       }
 
-      .hero {
-        min-height: auto;
-        padding: 52px 0 60px;
-        gap: 28px;
-      }
-
-      .hero-copy {
-        justify-items: center;
-        text-align: center;
-      }
-
-      .lead {
-        margin: 0 auto;
-      }
-
-      .actions {
-        justify-content: center;
-      }
-
-      .desk-grid,
-      .inquiry-form { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding: 52px 0 60px; gap: 28px; }
+      .hero-copy { justify-items: center; text-align: center; }
+      .lead { margin: 0 auto; }
+      .actions { justify-content: center; }
+      .desk-grid, .inquiry-form { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; gap: 8px; }
       .strip-item { border-right: 0; border-bottom: 1px solid var(--gold-dim); }
     }
   </style>
 </head>
 <body>
-  <div class="edge-boughs left" aria-hidden="true"><div class="edge-dots"></div></div>
-  <div class="edge-boughs right" aria-hidden="true"><div class="edge-dots"></div></div>
-
   <div class="snow-layer" aria-hidden="true">
     <span class="flake" style="left: 6%; font-size: 13px; animation-duration: 12s; animation-delay: -2s;">❄</span>
     <span class="flake" style="left: 16%; font-size: 10px; animation-duration: 16s; animation-delay: -7s;">•</span>
@@ -742,47 +591,14 @@
         <button id="theme-toggle" type="button" class="theme-toggle">Standard Mode</button>
       </div>
     </div>
-
-    <div class="garland-wrap" aria-hidden="true">
-      <svg class="garland-svg" viewBox="0 0 1200 54" preserveAspectRatio="none">
-        <path d="M0,10 Q60,34 120,10 T240,10 T360,10 T480,10 T600,10 T720,10 T840,10 T960,10 T1080,10 T1200,10"
-              fill="none" stroke="#1e5c3c" stroke-width="11" stroke-linecap="round"/>
-        <path d="M0,12 Q60,36 120,12 T240,12 T360,12 T480,12 T600,12 T720,12 T840,12 T960,12 T1080,12 T1200,12"
-              fill="none" stroke="#3aa86e" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round"/>
-        <path d="M0,16 Q60,40 120,16 T240,16 T360,16 T480,16 T600,16 T720,16 T840,16 T960,16 T1080,16 T1200,16"
-              fill="none" stroke="#e6c15a" stroke-width="1.6" opacity="0.85"/>
-        <g class="bulb-glow" style="color:#ffd86b;">
-          <circle cx="60" cy="28" r="4.5" fill="#ffd86b"/>
-          <circle cx="300" cy="28" r="4.5" fill="#ffd86b"/>
-          <circle cx="540" cy="28" r="4.5" fill="#ffd86b"/>
-          <circle cx="780" cy="28" r="4.5" fill="#ffd86b"/>
-          <circle cx="1020" cy="28" r="4.5" fill="#ffd86b"/>
-        </g>
-        <g class="bulb-glow b2" style="color:#ff4b55;">
-          <circle cx="180" cy="28" r="4.5" fill="#ff4b55"/>
-          <circle cx="420" cy="28" r="4.5" fill="#ff4b55"/>
-          <circle cx="660" cy="28" r="4.5" fill="#ff4b55"/>
-          <circle cx="900" cy="28" r="4.5" fill="#ff4b55"/>
-          <circle cx="1140" cy="28" r="4.5" fill="#ff4b55"/>
-        </g>
-        <g class="bulb-glow b3" style="color:#fff4d2;">
-          <circle cx="120" cy="18" r="3.5" fill="#fff4d2"/>
-          <circle cx="360" cy="18" r="3.5" fill="#fff4d2"/>
-          <circle cx="600" cy="18" r="3.5" fill="#fff4d2"/>
-          <circle cx="840" cy="18" r="3.5" fill="#fff4d2"/>
-          <circle cx="1080" cy="18" r="3.5" fill="#fff4d2"/>
-        </g>
-      </svg>
-    </div>
+    <div class="garland-banner" aria-hidden="true"></div>
   </nav>
 
   <header id="top" class="hero container">
     <div class="hero-copy">
       <div class="eyebrow">Direct Command • Sovereign Channel<span class="xmas-only"> • Winter Edition</span></div>
       <h1>Simon Wahl</h1>
-      <p class="lead">
-        Direct channels, clear economics, and a formal front door built for serious partners.
-      </p>
+      <p class="lead">Direct channels, clear economics, and a formal front door built for serious partners.</p>
       <div class="actions">
         <a class="btn-gold" href="mailto:simonwahl.co@gmail.com?subject=Business%20Mail%20%E2%80%94%20Simon%20Wahl">Business Mail</a>
         <a class="btn-line" href="https://calendar.app.google/BVHC9W6Tb44rycUR9" target="_blank" rel="noopener">Request Audience</a>
@@ -791,24 +607,12 @@
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
+        <div class="portrait-garland" aria-hidden="true"></div>
         <img
           src="./portrait-02.png"
           alt="Simon Wahl portrait"
           onerror="this.onerror=null;this.src='./portrait-01.png';"
         />
-        <div class="img-bough-overlay" aria-hidden="true">
-          <svg class="img-bough-svg" viewBox="0 0 400 84" preserveAspectRatio="none">
-            <path d="M-10,6 Q100,48 200,24 T410,6" fill="none" stroke="#184d32" stroke-width="18" stroke-linecap="round"/>
-            <path d="M-10,10 Q100,52 200,28 T410,10" fill="none" stroke="#2f8d5b" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round"/>
-            <path d="M-10,14 Q100,56 200,32 T410,14" fill="none" stroke="#e6c15a" stroke-width="2" opacity="0.9"/>
-            <circle cx="52" cy="36" r="5" fill="#ffd86b" class="bulb-glow"/>
-            <circle cx="132" cy="46" r="5" fill="#ff4b55" class="bulb-glow b2"/>
-            <circle cx="200" cy="32" r="5.5" fill="#fff4d2" class="bulb-glow b3"/>
-            <circle cx="272" cy="45" r="5" fill="#ffd86b" class="bulb-glow"/>
-            <circle cx="348" cy="34" r="5" fill="#ff4b55" class="bulb-glow b2"/>
-          </svg>
-          <div class="img-vignette"></div>
-        </div>
       </div>
       <div class="portrait-cap">
         <span>Linköping • Sovereign Record<span class="xmas-only"> • Dec Dispatch</span></span>
@@ -842,24 +646,12 @@
       <div class="desks-layout">
         <div class="portrait-frame">
           <div class="portrait-media">
+            <div class="portrait-garland" aria-hidden="true"></div>
             <img
               src="./portrait-01.png"
               alt="Simon Wahl"
               onerror="this.onerror=null;this.src='./portrait-02.png';"
             />
-            <div class="img-bough-overlay" aria-hidden="true">
-              <svg class="img-bough-svg" viewBox="0 0 400 84" preserveAspectRatio="none">
-                <path d="M-10,6 Q100,48 200,24 T410,6" fill="none" stroke="#184d32" stroke-width="18" stroke-linecap="round"/>
-                <path d="M-10,10 Q100,52 200,28 T410,10" fill="none" stroke="#2f8d5b" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round"/>
-                <path d="M-10,14 Q100,56 200,32 T410,14" fill="none" stroke="#e6c15a" stroke-width="2" opacity="0.9"/>
-                <circle cx="52" cy="36" r="5" fill="#ffd86b" class="bulb-glow"/>
-                <circle cx="132" cy="46" r="5" fill="#ff4b55" class="bulb-glow b2"/>
-                <circle cx="200" cy="32" r="5.5" fill="#fff4d2" class="bulb-glow b3"/>
-                <circle cx="272" cy="45" r="5" fill="#ffd86b" class="bulb-glow"/>
-                <circle cx="348" cy="34" r="5" fill="#ff4b55" class="bulb-glow b2"/>
-              </svg>
-              <div class="img-vignette"></div>
-            </div>
           </div>
           <div class="portrait-cap">
             <span>Desk Portrait</span>
@@ -1109,18 +901,31 @@
   <script>
     (function () {
       const STORAGE_KEY = "simonwahl_theme";
+      const GARLAND_CANDIDATES = ["./garland.jpg", "./garland.png", "./garland.webp"];
       const toggleBtn = document.getElementById("theme-toggle");
+      const garlandEls = document.querySelectorAll(".garland-banner, .portrait-garland");
 
       function applyTheme(theme) {
         const isXmas = theme === "xmas";
         document.documentElement.setAttribute("data-theme", isXmas ? "xmas" : "default");
-        if (toggleBtn) {
-          toggleBtn.textContent = isXmas ? "Standard Mode" : "Xmas Mode";
-        }
+        if (toggleBtn) toggleBtn.textContent = isXmas ? "Standard Mode" : "Xmas Mode";
+      }
+
+      function probeGarland(index) {
+        if (index >= GARLAND_CANDIDATES.length) return;
+        const src = GARLAND_CANDIDATES[index];
+        const img = new Image();
+        img.onload = function () {
+          document.documentElement.style.setProperty("--garland-img", 'url("' + src + '")');
+          garlandEls.forEach(function (el) { el.classList.add("has-img"); });
+        };
+        img.onerror = function () { probeGarland(index + 1); };
+        img.src = src;
       }
 
       const saved = localStorage.getItem(STORAGE_KEY);
       applyTheme(saved === "default" ? "default" : "xmas");
+      probeGarland(0);
 
       if (toggleBtn) {
         toggleBtn.addEventListener("click", function () {
@@ -1161,12 +966,7 @@
         const note = document.getElementById("req-note").value.trim();
 
         const payload = {
-          name,
-          email,
-          channel,
-          gender,
-          appearance,
-          note,
+          name, email, channel, gender, appearance, note,
           recipient: "simonwahl.co@gmail.com",
           source: window.location.href
         };
@@ -1181,11 +981,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-
-          if (!res.ok) {
-            throw new Error("Worker returned HTTP " + res.status);
-          }
-
+          if (!res.ok) throw new Error("Worker returned HTTP " + res.status);
           status.className = "inquiry-status ok";
           status.textContent = "Inquiry dispatched to simonwahl.co@gmail.com.";
           form.reset();
