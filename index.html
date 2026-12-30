@@ -29,6 +29,27 @@
       --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(223, 184, 78, 0.08);
     }
 
+    html[data-theme="xmas"] {
+      --bg: #060d0a;
+      --panel: #0f1c16;
+      --panel-2: #182921;
+      --ink: #fbf6ec;
+      --muted: #c7d1c6;
+      --gold: #e6c15a;
+      --gold-bright: #f7df8f;
+      --gold-dim: rgba(230, 193, 90, 0.34);
+      --crimson: #a8202a;
+      --glow-1: rgba(168, 32, 42, 0.24);
+      --glow-2: rgba(34, 110, 72, 0.30);
+      --glow-3: rgba(230, 193, 90, 0.16);
+      --btn-grad: linear-gradient(135deg, #a8202a, #6f1219);
+      --btn-ink: #fbf6ec;
+      --quote-bg: linear-gradient(125deg, rgba(168, 32, 42, 0.24), rgba(27, 88, 58, 0.26));
+      --accent-soft: #f2b866;
+      --nav-bg: rgba(6, 13, 10, 0.9);
+      --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(230, 193, 90, 0.1);
+    }
+
     html[data-theme="nye"] {
       --bg: #04060d;
       --panel: #090f1d;
@@ -68,6 +89,7 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* NYE Canvas */
     .nye-canvas {
       display: none;
       position: fixed;
@@ -76,16 +98,70 @@
       height: 100vh;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.9;
+      opacity: 0.92;
+    }
+    html[data-theme="nye"] .nye-canvas { display: block; }
+
+    /* Xmas Snow & Garland */
+    .snow-layer {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      overflow: hidden;
+    }
+    html[data-theme="xmas"] .snow-layer { display: block; }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(251, 246, 236, 0.65);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      animation: fall linear infinite;
+      user-select: none;
     }
 
-    html[data-theme="nye"] .nye-canvas { display: block; }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      12% { opacity: 0.75; }
+      88% { opacity: 0.75; }
+      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
+    }
+
+    .garland-strip {
+      display: none;
+      width: 100%;
+      height: 52px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-dim);
+      background: linear-gradient(180deg, rgba(6, 13, 10, 0.96), rgba(6, 13, 10, 0.35));
+      line-height: 0;
+    }
+    html[data-theme="xmas"] .garland-strip { display: block; }
+
+    .garland-canvas { display: block; width: 100%; height: 100%; }
+
+    .portrait-garland {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    html[data-theme="xmas"] .portrait-garland { display: block; }
+
+    .xmas-only { display: none; }
+    html[data-theme="xmas"] .xmas-only { display: inline; }
 
     .nye-only { display: none; }
     html[data-theme="nye"] .nye-only { display: inline; }
 
     @media (prefers-reduced-motion: reduce) {
-      .nye-canvas { display: none !important; }
+      .nye-canvas, .flake { display: none !important; animation: none !important; }
     }
 
     nav {
@@ -139,10 +215,7 @@
       color: var(--muted);
     }
 
-    .nav-links a {
-      white-space: nowrap;
-      transition: color 0.2s ease;
-    }
+    .nav-links a { white-space: nowrap; transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--gold-bright); }
 
     .theme-toggle {
@@ -273,11 +346,7 @@
       box-shadow: var(--shadow-gold);
     }
 
-    .portrait-media {
-      position: relative;
-      overflow: hidden;
-      background: var(--panel);
-    }
+    .portrait-media { position: relative; overflow: hidden; background: var(--panel); }
 
     .portrait-media::after {
       content: "";
@@ -608,23 +677,42 @@
 <body>
   <canvas id="nye-canvas" class="nye-canvas" aria-hidden="true"></canvas>
 
+  <div class="snow-layer" aria-hidden="true">
+    <span class="flake" style="left: 6%; font-size: 13px; animation-duration: 12s; animation-delay: -2s;">❄</span>
+    <span class="flake" style="left: 16%; font-size: 10px; animation-duration: 16s; animation-delay: -7s;">•</span>
+    <span class="flake" style="left: 29%; font-size: 14px; animation-duration: 14s; animation-delay: -4s;">❄</span>
+    <span class="flake" style="left: 42%; font-size: 11px; animation-duration: 18s; animation-delay: -11s;">•</span>
+    <span class="flake" style="left: 55%; font-size: 15px; animation-duration: 13s; animation-delay: -6s;">❄</span>
+    <span class="flake" style="left: 68%; font-size: 10px; animation-duration: 17s; animation-delay: -9s;">•</span>
+    <span class="flake" style="left: 81%; font-size: 13px; animation-duration: 15s; animation-delay: -3s;">❄</span>
+    <span class="flake" style="left: 92%; font-size: 11px; animation-duration: 19s; animation-delay: -12s;">•</span>
+  </div>
+
   <nav>
     <div class="nav-inner">
-      <a href="#top" class="nav-brand"><span class="nav-dot" aria-hidden="true"></span>Simon Wahl<span class="nye-only"> • 2027</span></a>
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot" aria-hidden="true"></span>
+        Simon Wahl<span class="xmas-only"> ✦</span><span class="nye-only"> • 2027</span>
+      </a>
       <div class="nav-links">
         <a href="#desks">Desks</a>
         <a href="#commercial-division">Commercial Division</a>
         <a href="#doctrine">Doctrine</a>
         <a href="#private-inquiry">Access Inquiry</a>
         <a href="#protocol">Protocol</a>
-        <button id="theme-toggle" type="button" class="theme-toggle">Standard Mode</button>
+        <button id="theme-toggle" type="button" class="theme-toggle">Theme: NYE</button>
       </div>
+    </div>
+    <div class="garland-strip" aria-hidden="true">
+      <canvas class="garland-canvas" data-garland="nav"></canvas>
     </div>
   </nav>
 
   <header id="top" class="hero container">
     <div class="hero-copy">
-      <div class="eyebrow">Direct Command • Sovereign Channel<span class="nye-only"> • Midnight Dispatch</span></div>
+      <div class="eyebrow">
+        Direct Command • Sovereign Channel<span class="xmas-only"> • Winter Edition</span><span class="nye-only"> • Midnight Dispatch</span>
+      </div>
       <h1>Simon Wahl</h1>
       <p class="lead">Direct channels, clear economics, and a formal front door built for serious partners.</p>
       <div class="actions">
@@ -635,6 +723,9 @@
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
+        <div class="portrait-garland" aria-hidden="true">
+          <canvas class="garland-canvas" data-garland="portrait-1"></canvas>
+        </div>
         <img
           src="./portrait-02.png"
           alt="Simon Wahl portrait"
@@ -642,7 +733,7 @@
         />
       </div>
       <div class="portrait-cap">
-        <span>Linköping • Sovereign Record<span class="nye-only"> • NYE ’27</span></span>
+        <span>Linköping • Sovereign Record<span class="xmas-only"> • Dec Dispatch</span><span class="nye-only"> • NYE ’27</span></span>
         <span>01</span>
       </div>
     </div>
@@ -668,11 +759,14 @@
     <section id="desks">
       <div class="sec-head">
         <h2>Contact Desks</h2>
-        <span class="sec-tag">Direct Routing<span class="nye-only"> • New Year Hours</span></span>
+        <span class="sec-tag">Direct Routing<span class="xmas-only"> • Holiday Hours</span><span class="nye-only"> • New Year Hours</span></span>
       </div>
       <div class="desks-layout">
         <div class="portrait-frame">
           <div class="portrait-media">
+            <div class="portrait-garland" aria-hidden="true">
+              <canvas class="garland-canvas" data-garland="portrait-2"></canvas>
+            </div>
             <img
               src="./portrait-01.png"
               alt="Simon Wahl"
@@ -927,11 +1021,14 @@
   <script>
     (function () {
       const STORAGE_KEY = "simonwahl_theme";
+      const THEMES = ["nye", "default", "xmas"];
+      const LABELS = { nye: "Theme: NYE", default: "Theme: Standard", xmas: "Theme: Xmas" };
       const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
-      const canvas = document.getElementById("nye-canvas");
-      const ctx = canvas ? canvas.getContext("2d") : null;
 
+      /* --- NYE Fireworks Canvas --- */
+      const nyeCanvas = document.getElementById("nye-canvas");
+      const nyeCtx = nyeCanvas ? nyeCanvas.getContext("2d") : null;
       let rafId = null;
       let sparks = [];
       let stars = [];
@@ -949,14 +1046,14 @@
         }));
       }
 
-      function resize() {
-        if (!canvas || !ctx) return;
+      function resizeNye() {
+        if (!nyeCanvas || !nyeCtx) return;
         viewW = window.innerWidth;
         viewH = window.innerHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(viewW * dpr);
-        canvas.height = Math.floor(viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nyeCanvas.width = Math.floor(viewW * dpr);
+        nyeCanvas.height = Math.floor(viewH * dpr);
+        nyeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function spawnBurst(cx, cy) {
@@ -973,41 +1070,34 @@
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
           const speed = 1.1 + Math.random() * 3.1;
-          const color = palette[i % palette.length];
           sparks.push({
-            x,
-            y,
-            px: x,
-            py: y,
+            x, y, px: x, py: y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             drag: 0.984,
             gravity: 0.036,
             life: 1,
             decay: 0.009 + Math.random() * 0.009,
-            color,
+            color: palette[i % palette.length],
             width: 0.8 + Math.random() * 1.4
           });
         }
       }
 
-      function tick(ts) {
-        if (!ctx || !canvas || root.getAttribute("data-theme") !== "nye") {
+      function tickNye(ts) {
+        if (!nyeCtx || !nyeCanvas || root.getAttribute("data-theme") !== "nye") {
           rafId = null;
           return;
         }
-
-        ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = "rgba(4, 6, 13, 0.24)";
-        ctx.fillRect(0, 0, viewW, viewH);
+        nyeCtx.clearRect(0, 0, viewW, viewH);
 
         for (const s of stars) {
           s.phase += s.speed;
           const alpha = 0.12 + 0.28 * (0.5 + 0.5 * Math.sin(s.phase));
-          ctx.fillStyle = `rgba(249, 246, 238, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          nyeCtx.fillStyle = `rgba(249, 246, 238, ${alpha.toFixed(3)})`;
+          nyeCtx.beginPath();
+          nyeCtx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
+          nyeCtx.fill();
         }
 
         if (ts - lastBurst > 1900) {
@@ -1015,7 +1105,7 @@
           lastBurst = ts;
         }
 
-        ctx.globalCompositeOperation = "lighter";
+        nyeCtx.globalCompositeOperation = "lighter";
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
           p.px = p.x;
@@ -1026,70 +1116,128 @@
           p.y += p.vy;
           p.life -= p.decay;
 
-          if (p.life <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
 
-          ctx.globalAlpha = Math.max(0, p.life * 0.72);
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = p.width;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(p.px, p.py);
-          ctx.lineTo(p.x, p.y);
-          ctx.stroke();
+          nyeCtx.globalAlpha = Math.max(0, p.life * 0.78);
+          nyeCtx.strokeStyle = p.color;
+          nyeCtx.lineWidth = p.width;
+          nyeCtx.lineCap = "round";
+          nyeCtx.beginPath();
+          nyeCtx.moveTo(p.px, p.py);
+          nyeCtx.lineTo(p.x, p.y);
+          nyeCtx.stroke();
         }
-
-        ctx.globalCompositeOperation = "source-over";
-        ctx.globalAlpha = 1;
-        rafId = requestAnimationFrame(tick);
+        nyeCtx.globalCompositeOperation = "source-over";
+        nyeCtx.globalAlpha = 1;
+        rafId = requestAnimationFrame(tickNye);
       }
 
+      /* --- Xmas Procedural Garland Canvas --- */
+      function drawGarland(canvas) {
+        const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+        const w = Math.max(200, Math.floor((rect && rect.width) || window.innerWidth));
+        const h = Math.max(40, Math.floor((rect && rect.height) || 52));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const greens = ["#0f3a25", "#174d32", "#1f6140", "#29744d"];
+        const step = 10;
+        for (let x = 0; x <= w; x += step) {
+          const sway = Math.sin(x * 0.035) * 4;
+          const cy = 14 + sway;
+          for (let n = 0; n < 7; n++) {
+            const ang = (Math.PI * 0.15) + Math.random() * (Math.PI * 0.7);
+            const len = 10 + Math.random() * 14;
+            ctx.strokeStyle = greens[n % greens.length];
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(x, cy);
+            ctx.lineTo(x + Math.cos(ang) * len * (Math.random() > 0.5 ? 1 : -1), cy + Math.sin(ang) * len);
+            ctx.stroke();
+          }
+          if (x % 60 === 0) {
+            ctx.fillStyle = "#b8232d";
+            ctx.beginPath();
+            ctx.arc(x + 4, cy + 6, 3.2, 0, Math.PI * 2);
+            ctx.arc(x - 2, cy + 8, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (x % 90 === 30) {
+            ctx.fillStyle = "rgba(255, 224, 130, 0.92)";
+            ctx.beginPath();
+            ctx.arc(x, cy + 5, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function renderAllGarlands() {
+        document.querySelectorAll(".garland-canvas").forEach(drawGarland);
+      }
+
+      /* --- Theme Switcher --- */
       function applyTheme(theme) {
-        if (theme === "nye") {
-          root.setAttribute("data-theme", "nye");
-          if (toggle) toggle.textContent = "Standard Mode";
-          resize();
-          if (ctx) {
-            ctx.clearRect(0, 0, viewW, viewH);
+        const valid = THEMES.includes(theme) ? theme : "nye";
+        if (valid === "default") {
+          root.removeAttribute("data-theme");
+        } else {
+          root.setAttribute("data-theme", valid);
+        }
+        if (toggle) toggle.textContent = LABELS[valid];
+
+        if (valid === "nye") {
+          resizeNye();
+          if (nyeCtx) {
+            nyeCtx.clearRect(0, 0, viewW, viewH);
             spawnBurst(viewW * 0.68, viewH * 0.24);
           }
-          if (!rafId) rafId = requestAnimationFrame(tick);
+          if (!rafId) rafId = requestAnimationFrame(tickNye);
         } else {
-          root.removeAttribute("data-theme");
-          if (toggle) toggle.textContent = "NYE Mode";
           sparks = [];
-          if (ctx) ctx.clearRect(0, 0, viewW, viewH);
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
+          if (nyeCtx) nyeCtx.clearRect(0, 0, viewW, viewH);
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }
+
+        if (valid === "xmas") {
+          requestAnimationFrame(renderAllGarlands);
         }
       }
 
       initStars();
-      window.addEventListener("resize", resize);
+      window.addEventListener("resize", function () {
+        if (root.getAttribute("data-theme") === "nye") resizeNye();
+        if (root.getAttribute("data-theme") === "xmas") renderAllGarlands();
+      });
+
       document.addEventListener("visibilitychange", function () {
         if (document.hidden && rafId) {
           cancelAnimationFrame(rafId);
           rafId = null;
         } else if (!document.hidden && root.getAttribute("data-theme") === "nye" && !rafId) {
-          rafId = requestAnimationFrame(tick);
+          rafId = requestAnimationFrame(tickNye);
         }
       });
 
-      const saved = localStorage.getItem(STORAGE_KEY) || "nye";
+      const rawSaved = localStorage.getItem(STORAGE_KEY);
+      const saved = THEMES.includes(rawSaved) ? rawSaved : "nye";
+      if (rawSaved !== saved) localStorage.setItem(STORAGE_KEY, saved);
       applyTheme(saved);
 
       if (toggle) {
         toggle.addEventListener("click", function () {
-          const next = root.getAttribute("data-theme") === "nye" ? "default" : "nye";
+          const current = root.getAttribute("data-theme") || "default";
+          const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
           localStorage.setItem(STORAGE_KEY, next);
           applyTheme(next);
         });
       }
 
+      /* --- Access Inquiry Form --- */
       const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
       const form = document.getElementById("access-form");
       const submitBtn = document.getElementById("access-submit");
