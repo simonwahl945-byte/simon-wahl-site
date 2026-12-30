@@ -27,6 +27,7 @@
       --accent-soft: #e27a82;
       --nav-bg: rgba(7, 6, 5, 0.78);
       --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(223, 184, 78, 0.08);
+      --spot: rgba(223, 184, 78, 0.12);
     }
 
     html[data-theme="xmas"] {
@@ -39,15 +40,16 @@
       --gold-bright: #f7df8f;
       --gold-dim: rgba(230, 193, 90, 0.34);
       --crimson: #a8202a;
-      --glow-1: rgba(168, 32, 42, 0.24);
-      --glow-2: rgba(34, 110, 72, 0.30);
-      --glow-3: rgba(230, 193, 90, 0.16);
+      --glow-1: rgba(168, 32, 42, 0.26);
+      --glow-2: rgba(34, 110, 72, 0.34);
+      --glow-3: rgba(230, 193, 90, 0.18);
       --btn-grad: linear-gradient(135deg, #a8202a, #6f1219);
       --btn-ink: #fbf6ec;
       --quote-bg: linear-gradient(125deg, rgba(168, 32, 42, 0.24), rgba(27, 88, 58, 0.26));
       --accent-soft: #f2b866;
       --nav-bg: rgba(6, 13, 10, 0.9);
-      --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(230, 193, 90, 0.1);
+      --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(230, 193, 90, 0.14);
+      --spot: rgba(230, 193, 90, 0.15);
     }
 
     html[data-theme="nye"] {
@@ -58,17 +60,18 @@
       --muted: #b7c3da;
       --gold: #f0cf7a;
       --gold-bright: #fff0bd;
-      --gold-dim: rgba(240, 207, 122, 0.28);
+      --gold-dim: rgba(240, 207, 122, 0.30);
       --crimson: #274382;
-      --glow-1: rgba(240, 207, 122, 0.16);
-      --glow-2: rgba(45, 79, 152, 0.26);
-      --glow-3: rgba(145, 178, 245, 0.11);
+      --glow-1: rgba(240, 207, 122, 0.18);
+      --glow-2: rgba(45, 79, 152, 0.28);
+      --glow-3: rgba(145, 178, 245, 0.14);
       --btn-grad: linear-gradient(135deg, #fff0bd 0%, #dfb755 55%, #a88228 100%);
       --btn-ink: #060912;
-      --quote-bg: linear-gradient(125deg, rgba(240, 207, 122, 0.14), rgba(39, 67, 130, 0.24));
+      --quote-bg: linear-gradient(125deg, rgba(240, 207, 122, 0.16), rgba(39, 67, 130, 0.26));
       --accent-soft: #a5c1f8;
       --nav-bg: rgba(4, 6, 13, 0.8);
-      --shadow-gold: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(240, 207, 122, 0.12);
+      --shadow-gold: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(240, 207, 122, 0.16);
+      --spot: rgba(240, 207, 122, 0.18);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,7 +92,7 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* NYE Canvas */
+    /* NYE Fireworks Canvas */
     .nye-canvas {
       display: none;
       position: fixed;
@@ -98,7 +101,6 @@
       height: 100vh;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.92;
     }
     html[data-theme="nye"] .nye-canvas { display: block; }
 
@@ -115,31 +117,31 @@
 
     .flake {
       position: absolute;
-      top: -12px;
-      color: rgba(251, 246, 236, 0.65);
+      top: -14px;
+      color: rgba(251, 246, 236, 0.78);
       font-family: ui-sans-serif, system-ui, sans-serif;
       animation: fall linear infinite;
       user-select: none;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
     }
 
     @keyframes fall {
-      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
-      12% { opacity: 0.75; }
-      88% { opacity: 0.75; }
-      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(108vh) translateX(34px) rotate(180deg); opacity: 0; }
     }
 
     .garland-strip {
       display: none;
       width: 100%;
-      height: 52px;
+      height: 58px;
       overflow: hidden;
       border-bottom: 1px solid var(--gold-dim);
       background: linear-gradient(180deg, rgba(6, 13, 10, 0.96), rgba(6, 13, 10, 0.35));
       line-height: 0;
     }
     html[data-theme="xmas"] .garland-strip { display: block; }
-
     .garland-canvas { display: block; width: 100%; height: 100%; }
 
     .portrait-garland {
@@ -148,7 +150,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 56px;
+      height: 60px;
       z-index: 3;
       pointer-events: none;
     }
@@ -156,7 +158,6 @@
 
     .xmas-only { display: none; }
     html[data-theme="xmas"] .xmas-only { display: inline; }
-
     .nye-only { display: none; }
     html[data-theme="nye"] .nye-only { display: inline; }
 
@@ -164,12 +165,19 @@
       .nye-canvas, .flake { display: none !important; animation: none !important; }
     }
 
+    /* Animated subtle shimmer border on hero title in NYE */
+    @keyframes titleGlow {
+      0%, 100% { filter: drop-shadow(0 12px 32px rgba(240, 207, 122, 0.22)); }
+      50% { filter: drop-shadow(0 12px 46px rgba(255, 240, 189, 0.42)); }
+    }
+    html[data-theme="nye"] h1 { animation: titleGlow 3.6s ease-in-out infinite; }
+
     nav {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
       background: var(--nav-bg);
       border-bottom: 1px solid var(--gold-dim);
     }
@@ -199,11 +207,16 @@
     }
 
     .nav-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.35); opacity: 1; }
     }
 
     .nav-links {
@@ -214,7 +227,6 @@
       gap: 12px 22px;
       color: var(--muted);
     }
-
     .nav-links a { white-space: nowrap; transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--gold-bright); }
 
@@ -222,7 +234,7 @@
       padding: 7px 14px;
       border: 1px solid var(--gold-dim);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--gold-bright);
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -231,12 +243,12 @@
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
-
     .theme-toggle:hover {
-      border-color: var(--gold);
-      background: rgba(240, 207, 122, 0.14);
+      border-color: var(--gold-bright);
+      background: rgba(240, 207, 122, 0.16);
+      box-shadow: 0 0 18px rgba(240, 207, 122, 0.28);
       transform: translateY(-1px);
     }
 
@@ -269,6 +281,16 @@
       color: var(--gold);
     }
 
+    .nye-hint {
+      display: none;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(240, 207, 122, 0.72);
+    }
+    html[data-theme="nye"] .nye-hint { display: inline-block; }
+
     h1 {
       font-size: clamp(3.8rem, 9.2vw, 6.8rem);
       font-weight: 400;
@@ -278,7 +300,6 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.45));
     }
 
     .lead {
@@ -306,16 +327,14 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       border: 1px solid rgba(255, 240, 189, 0.45);
-      box-shadow: 0 10px 34px rgba(240, 207, 122, 0.22);
+      box-shadow: 0 10px 34px rgba(240, 207, 122, 0.24);
       transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
     .btn-gold:hover:not(:disabled) {
       transform: translateY(-2px);
-      filter: brightness(1.04);
-      box-shadow: 0 14px 40px rgba(240, 207, 122, 0.32);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 42px rgba(240, 207, 122, 0.36);
     }
-
     .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-line {
@@ -331,7 +350,6 @@
       color: var(--ink);
       transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
     }
-
     .btn-line:hover {
       border-color: var(--gold);
       color: var(--gold-bright);
@@ -340,14 +358,12 @@
 
     .portrait-frame {
       position: relative;
-      background: linear-gradient(165deg, rgba(240, 207, 122, 0.18), rgba(255, 255, 255, 0.02) 38%, var(--panel) 100%);
+      background: linear-gradient(165deg, rgba(240, 207, 122, 0.22), rgba(255, 255, 255, 0.02) 38%, var(--panel) 100%);
       border: 1px solid var(--gold-dim);
       padding: 13px;
       box-shadow: var(--shadow-gold);
     }
-
     .portrait-media { position: relative; overflow: hidden; background: var(--panel); }
-
     .portrait-media::after {
       content: "";
       position: absolute;
@@ -355,7 +371,6 @@
       background: linear-gradient(180deg, transparent 58%, rgba(4, 6, 13, 0.72) 100%);
       pointer-events: none;
     }
-
     .portrait-frame img {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -365,9 +380,7 @@
       filter: contrast(1.06) saturate(0.95);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .portrait-frame:hover img { transform: scale(1.02); }
-
+    .portrait-frame:hover img { transform: scale(1.03); }
     .portrait-cap {
       margin-top: 12px;
       display: flex;
@@ -379,7 +392,6 @@
       text-transform: uppercase;
       color: var(--muted);
     }
-
     .portrait-cap span:last-child { color: var(--gold-bright); }
 
     .strip {
@@ -389,10 +401,8 @@
       background: rgba(9, 15, 29, 0.35);
       backdrop-filter: blur(8px);
     }
-
     .strip-item { padding: 28px 26px; border-right: 1px solid var(--gold-dim); }
     .strip-item:last-child { border-right: 0; }
-
     .label {
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -402,9 +412,7 @@
       color: var(--gold);
       margin-bottom: 8px;
     }
-
     .val { font-size: 1.38rem; }
-
     .sub-link {
       display: inline-block;
       margin-top: 10px;
@@ -415,13 +423,10 @@
       color: var(--muted);
       border-bottom: 1px solid var(--gold-dim);
       padding-bottom: 3px;
-      transition: color 0.2s ease, border-color 0.2s ease;
     }
-
     .sub-link:hover { color: var(--gold-bright); border-color: var(--gold); }
 
     section { padding: 92px 0; border-bottom: 1px solid var(--gold-dim); }
-
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -430,9 +435,7 @@
       gap: 16px;
       margin-bottom: 40px;
     }
-
     h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 400; letter-spacing: -0.015em; }
-
     .sec-tag {
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -441,34 +444,34 @@
       color: var(--muted);
     }
 
-    .desks-layout {
-      display: grid;
-      grid-template-columns: 0.46fr 1.54fr;
-      gap: 24px;
-      align-items: stretch;
-    }
+    .desks-layout { display: grid; grid-template-columns: 0.46fr 1.54fr; gap: 24px; align-items: stretch; }
+    .desk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
-    .desk-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .desk-card, .card {
+    /* Interactive Spotlight Cards */
+    .desk-card, .card, .inquiry-panel {
       position: relative;
+      overflow: hidden;
       background: linear-gradient(175deg, var(--panel-2) 0%, var(--panel) 100%);
       border: 1px solid var(--gold-dim);
-      padding: 28px;
-      display: grid;
-      gap: 12px;
-      align-content: start;
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .desk-card, .card { padding: 28px; display: grid; gap: 12px; align-content: start; }
+
+    .desk-card::after, .card::after, .inquiry-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .desk-card:hover::after, .card:hover::after, .inquiry-panel:hover::after { opacity: 1; }
 
     .desk-card:hover, .card:hover {
-      border-color: rgba(240, 207, 122, 0.55);
+      border-color: rgba(240, 207, 122, 0.58);
       transform: translateY(-3px);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 0 28px rgba(240, 207, 122, 0.10);
     }
 
     .desk-card::before, .card::before {
@@ -483,7 +486,6 @@
 
     .desk-card h3, .card h3 { font-size: 1.48rem; font-weight: 400; }
     .desk-card p, .card p { color: var(--muted); font-size: 1.08rem; line-height: 1.5; }
-
     .mail-link {
       color: var(--gold-bright);
       border-bottom: 1px solid rgba(240, 207, 122, 0.55);
@@ -497,12 +499,7 @@
       text-transform: uppercase;
     }
 
-    .doctrine-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
+    .doctrine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .num {
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -512,7 +509,6 @@
     }
 
     .rows { display: grid; gap: 12px; }
-
     .row {
       display: grid;
       grid-template-columns: 230px 1fr;
@@ -521,7 +517,6 @@
       background: linear-gradient(90deg, rgba(16, 25, 46, 0.55), rgba(9, 15, 29, 0.35));
       border: 1px solid var(--gold-dim);
     }
-
     .row-k {
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -530,30 +525,15 @@
       text-transform: uppercase;
       color: var(--gold);
     }
-
     .row-v { color: var(--muted); font-size: 1.14rem; }
     .row-v strong { color: var(--ink); font-weight: 500; }
 
-    .inquiry-panel {
-      background: linear-gradient(170deg, var(--panel-2) 0%, var(--panel) 100%);
-      border: 1px solid var(--gold-dim);
-      padding: 40px;
-      display: grid;
-      gap: 24px;
-      box-shadow: var(--shadow-gold);
-    }
-
-    .inquiry-form {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
+    .inquiry-panel { padding: 40px; display: grid; gap: 24px; box-shadow: var(--shadow-gold); }
+    .inquiry-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; z-index: 1; }
     .field { display: grid; gap: 8px; }
     .field.full { grid-column: 1 / -1; }
     .field.center-slot { grid-column: 2 / span 2; }
     .field[hidden] { display: none; }
-
     .field label {
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
@@ -562,10 +542,7 @@
       text-transform: uppercase;
       color: var(--gold);
     }
-
-    .field input,
-    .field select,
-    .field textarea {
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 14px 15px;
       background: rgba(4, 6, 13, 0.72);
@@ -575,21 +552,12 @@
       font-size: 0.92rem;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
+    .field input:focus, .field select:focus, .field textarea:focus {
       outline: none;
       border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(240, 207, 122, 0.12);
+      box-shadow: 0 0 0 3px rgba(240, 207, 122, 0.14);
     }
-
-    .inquiry-status {
-      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    .inquiry-status { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 12px; color: var(--muted); }
     .inquiry-status.ok { color: var(--gold-bright); }
     .inquiry-status.err { color: var(--accent-soft); }
 
@@ -604,18 +572,8 @@
       text-align: center;
     }
 
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .mini {
-      padding: 24px 26px;
-      background: var(--panel);
-      border: 1px solid var(--gold-dim);
-    }
-
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .mini { padding: 24px 26px; background: var(--panel); border: 1px solid var(--gold-dim); }
     .mini strong {
       display: block;
       font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -647,21 +605,9 @@
       .inquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field.center-slot { grid-column: 1 / -1; }
     }
-
     @media (max-width: 820px) {
-      .nav-inner {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
-        padding: 12px 18px;
-      }
-      .nav-links {
-        justify-content: center;
-        gap: 8px 14px;
-        font-size: 10px;
-        letter-spacing: 0.14em;
-      }
+      .nav-inner { flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 12px 18px; }
+      .nav-links { justify-content: center; gap: 8px 14px; font-size: 10px; letter-spacing: 0.14em; }
       .hero { min-height: auto; padding: 54px 0 60px; gap: 32px; }
       .hero-copy { justify-items: center; text-align: center; }
       .lead { margin: 0 auto; }
@@ -678,14 +624,16 @@
   <canvas id="nye-canvas" class="nye-canvas" aria-hidden="true"></canvas>
 
   <div class="snow-layer" aria-hidden="true">
-    <span class="flake" style="left: 6%; font-size: 13px; animation-duration: 12s; animation-delay: -2s;">❄</span>
-    <span class="flake" style="left: 16%; font-size: 10px; animation-duration: 16s; animation-delay: -7s;">•</span>
-    <span class="flake" style="left: 29%; font-size: 14px; animation-duration: 14s; animation-delay: -4s;">❄</span>
-    <span class="flake" style="left: 42%; font-size: 11px; animation-duration: 18s; animation-delay: -11s;">•</span>
-    <span class="flake" style="left: 55%; font-size: 15px; animation-duration: 13s; animation-delay: -6s;">❄</span>
-    <span class="flake" style="left: 68%; font-size: 10px; animation-duration: 17s; animation-delay: -9s;">•</span>
-    <span class="flake" style="left: 81%; font-size: 13px; animation-duration: 15s; animation-delay: -3s;">❄</span>
-    <span class="flake" style="left: 92%; font-size: 11px; animation-duration: 19s; animation-delay: -12s;">•</span>
+    <span class="flake" style="left: 4%; font-size: 14px; animation-duration: 11s; animation-delay: -2s;">❄</span>
+    <span class="flake" style="left: 12%; font-size: 10px; animation-duration: 15s; animation-delay: -7s;">•</span>
+    <span class="flake" style="left: 21%; font-size: 16px; animation-duration: 13s; animation-delay: -4s;">❄</span>
+    <span class="flake" style="left: 31%; font-size: 11px; animation-duration: 17s; animation-delay: -11s;">•</span>
+    <span class="flake" style="left: 42%; font-size: 15px; animation-duration: 12s; animation-delay: -6s;">❄</span>
+    <span class="flake" style="left: 54%; font-size: 10px; animation-duration: 16s; animation-delay: -9s;">•</span>
+    <span class="flake" style="left: 63%; font-size: 14px; animation-duration: 14s; animation-delay: -3s;">❄</span>
+    <span class="flake" style="left: 74%; font-size: 12px; animation-duration: 18s; animation-delay: -12s;">❄</span>
+    <span class="flake" style="left: 85%; font-size: 10px; animation-duration: 14s; animation-delay: -5s;">•</span>
+    <span class="flake" style="left: 93%; font-size: 15px; animation-duration: 13s; animation-delay: -8s;">❄</span>
   </div>
 
   <nav>
@@ -720,17 +668,14 @@
         <a class="btn-line" href="https://calendar.app.google/BVHC9W6Tb44rycUR9" target="_blank" rel="noopener">Request Audience</a>
         <a class="btn-line" href="#private-inquiry">Private Access Inquiry</a>
       </div>
+      <span class="nye-hint">✦ Click anywhere to launch fireworks</span>
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
         <div class="portrait-garland" aria-hidden="true">
           <canvas class="garland-canvas" data-garland="portrait-1"></canvas>
         </div>
-        <img
-          src="./portrait-02.png"
-          alt="Simon Wahl portrait"
-          onerror="this.onerror=null;this.src='./portrait-01.png';"
-        />
+        <img src="./portrait-02.png" alt="Simon Wahl portrait" onerror="this.onerror=null;this.src='./portrait-01.png';" />
       </div>
       <div class="portrait-cap">
         <span>Linköping • Sovereign Record<span class="xmas-only"> • Dec Dispatch</span><span class="nye-only"> • NYE ’27</span></span>
@@ -767,11 +712,7 @@
             <div class="portrait-garland" aria-hidden="true">
               <canvas class="garland-canvas" data-garland="portrait-2"></canvas>
             </div>
-            <img
-              src="./portrait-01.png"
-              alt="Simon Wahl"
-              onerror="this.onerror=null;this.src='./portrait-02.png';"
-            />
+            <img src="./portrait-01.png" alt="Simon Wahl" onerror="this.onerror=null;this.src='./portrait-02.png';" />
           </div>
           <div class="portrait-cap">
             <span>Desk Portrait</span>
@@ -813,36 +754,12 @@
         <span class="sec-tag">Trade &amp; Mandates</span>
       </div>
       <div class="doctrine-grid">
-        <article class="card">
-          <div class="num">DIV 01 / CORRIDORS</div>
-          <h3>Cross-Border &amp; Restricted Trade</h3>
-          <p>Sanctions mapping, shipping bottlenecks, and trade checks — including Cuba — kept separate from personal mail.</p>
-        </article>
-        <article class="card">
-          <div class="num">DIV 02 / CLEARING</div>
-          <h3>Payments &amp; Settlement</h3>
-          <p>Escrow rules, currency routing, and payment checks for harder cross-border deals.</p>
-        </article>
-        <article class="card">
-          <div class="num">DIV 03 / CONCESSIONS</div>
-          <h3>Mandates &amp; Supply Rights</h3>
-          <p>Exclusive representation, allocation terms, licensing, and joint ventures.</p>
-        </article>
-        <article class="card">
-          <div class="num">DIV 04 / PROCUREMENT</div>
-          <h3>Sourcing &amp; Transit</h3>
-          <p>Supplier vetting, transit risk, delay costs, and ownership transfer before signing.</p>
-        </article>
-        <article class="card">
-          <div class="num">DIV 05 / COUNTERPARTIES</div>
-          <h3>Partner Checks</h3>
-          <p>Who owns the company, track record, and basic clearance before legal gets involved.</p>
-        </article>
-        <article class="card">
-          <div class="num">DIV 06 / ARBITRATION</div>
-          <h3>Disputes &amp; Exits</h3>
-          <p>Cure notices, contract fixes, and clean exits kept out of public view.</p>
-        </article>
+        <article class="card"><div class="num">DIV 01 / CORRIDORS</div><h3>Cross-Border &amp; Restricted Trade</h3><p>Sanctions mapping, shipping bottlenecks, and trade checks — including Cuba — kept separate from personal mail.</p></article>
+        <article class="card"><div class="num">DIV 02 / CLEARING</div><h3>Payments &amp; Settlement</h3><p>Escrow rules, currency routing, and payment checks for harder cross-border deals.</p></article>
+        <article class="card"><div class="num">DIV 03 / CONCESSIONS</div><h3>Mandates &amp; Supply Rights</h3><p>Exclusive representation, allocation terms, licensing, and joint ventures.</p></article>
+        <article class="card"><div class="num">DIV 04 / PROCUREMENT</div><h3>Sourcing &amp; Transit</h3><p>Supplier vetting, transit risk, delay costs, and ownership transfer before signing.</p></article>
+        <article class="card"><div class="num">DIV 05 / COUNTERPARTIES</div><h3>Partner Checks</h3><p>Who owns the company, track record, and basic clearance before legal gets involved.</p></article>
+        <article class="card"><div class="num">DIV 06 / ARBITRATION</div><h3>Disputes &amp; Exits</h3><p>Cure notices, contract fixes, and clean exits kept out of public view.</p></article>
       </div>
     </section>
 
@@ -852,26 +769,10 @@
         <span class="sec-tag">PSA Levels • Plain English</span>
       </div>
       <div class="doctrine-grid">
-        <article class="card">
-          <div class="num">PSA 1 — INCENTIVES</div>
-          <h3>Follow the Real Motives</h3>
-          <p><strong>Plain meaning:</strong> Headlines talk; money and incentives show what people actually do.</p>
-        </article>
-        <article class="card">
-          <div class="num">PSA 2 — CAPITAL</div>
-          <h3>Patience Beats Hype</h3>
-          <p><strong>Plain meaning:</strong> Stick to strong positions instead of chasing every loud trend.</p>
-        </article>
-        <article class="card">
-          <div class="num">PSA 3 — TEMPO</div>
-          <h3>Wait for Leverage</h3>
-          <p><strong>Plain meaning:</strong> Being busy is not the same as winning; move when the odds favor you.</p>
-        </article>
-        <article class="card">
-          <div class="num">PSA 4 — SIGNAL</div>
-          <h3>Keep the Perimeter Clean</h3>
-          <p><strong>Plain meaning:</strong> No feeds, no vanity stats, no spam decks.</p>
-        </article>
+        <article class="card"><div class="num">PSA 1 — INCENTIVES</div><h3>Follow the Real Motives</h3><p><strong>Plain meaning:</strong> Headlines talk; money and incentives show what people actually do.</p></article>
+        <article class="card"><div class="num">PSA 2 — CAPITAL</div><h3>Patience Beats Hype</h3><p><strong>Plain meaning:</strong> Stick to strong positions instead of chasing every loud trend.</p></article>
+        <article class="card"><div class="num">PSA 3 — TEMPO</div><h3>Wait for Leverage</h3><p><strong>Plain meaning:</strong> Being busy is not the same as winning; move when the odds favor you.</p></article>
+        <article class="card"><div class="num">PSA 4 — SIGNAL</div><h3>Keep the Perimeter Clean</h3><p><strong>Plain meaning:</strong> No feeds, no vanity stats, no spam decks.</p></article>
       </div>
     </section>
 
@@ -881,18 +782,12 @@
         <span class="sec-tag">Request Private Mail, Phone, or Snap</span>
       </div>
       <div class="inquiry-panel">
-        <p style="color: var(--muted); max-width: 740px; font-size: 1.15rem;">
+        <p style="color: var(--muted); max-width: 740px; font-size: 1.15rem; position: relative; z-index: 1;">
           Private email, phone numbers, and Snapchat are not listed publicly. Fill in the form below to send a clearance request to <strong style="color: var(--ink); font-weight: 500;">simonwahl.co@gmail.com</strong>.
         </p>
         <form id="access-form" class="inquiry-form">
-          <div class="field">
-            <label for="req-name">Full Name</label>
-            <input id="req-name" name="name" type="text" required placeholder="Your name or company" />
-          </div>
-          <div class="field">
-            <label for="req-email">Return Mail</label>
-            <input id="req-email" name="email" type="email" required placeholder="name@domain.com" />
-          </div>
+          <div class="field"><label for="req-name">Full Name</label><input id="req-name" name="name" type="text" required placeholder="Your name or company" /></div>
+          <div class="field"><label for="req-email">Return Mail</label><input id="req-email" name="email" type="email" required placeholder="name@domain.com" /></div>
           <div class="field">
             <label for="req-channel">Contact Channel</label>
             <select id="req-channel" name="channel">
@@ -909,7 +804,6 @@
               <option value="Non-binary / Other / Functionally Impaired">Non-binary / Other / Functionally Impaired</option>
             </select>
           </div>
-
           <div id="appearance-slot" class="field center-slot" hidden>
             <label for="req-appearance">Visual Presentation Index (PSL Scale)</label>
             <select id="req-appearance" name="appearance" disabled>
@@ -924,11 +818,7 @@
               <option value="Ultra-Stacy / Giga-Stacy (8.0+ — Once-in-a-Generation)">Ultra-Stacy / Giga-Stacy (8.0+ — Once-in-a-Generation)</option>
             </select>
           </div>
-
-          <div class="field full">
-            <label for="req-note">Reason for Access</label>
-            <textarea id="req-note" name="note" rows="3" required placeholder="Write a short note on why you need private contact."></textarea>
-          </div>
+          <div class="field full"><label for="req-note">Reason for Access</label><textarea id="req-note" name="note" rows="3" required placeholder="Write a short note on why you need private contact."></textarea></div>
           <div class="field full actions">
             <button id="access-submit" type="submit" class="btn-gold" style="cursor: pointer;">Send Access Request</button>
             <span id="access-status" class="inquiry-status">Dispatches directly via Worker to simonwahl.co@gmail.com.</span>
@@ -937,78 +827,34 @@
       </div>
     </section>
 
-    <div class="quote-banner">
-      “Authority is not announced in footnotes; it is felt in how little needs to be explained.”
-    </div>
+    <div class="quote-banner">“Authority is not announced in footnotes; it is felt in how little needs to be explained.”</div>
 
     <section id="protocol">
-      <div class="sec-head">
-        <h2>Engagement Protocol</h2>
-        <span class="sec-tag">How to Reach Out</span>
-      </div>
+      <div class="sec-head"><h2>Engagement Protocol</h2><span class="sec-tag">How to Reach Out</span></div>
       <div class="rows">
-        <div class="row">
-          <div class="row-k">Step 1 — Premise</div>
-          <div class="row-v"><strong>Two lines max.</strong> Say what the deal is, why now, and what changes.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">Step 2 — Authority</div>
-          <div class="row-v"><strong>Real decision-maker.</strong> State who controls budget, distribution, or sign-off.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">Step 3 — Terms</div>
-          <div class="row-v"><strong>Put it in writing.</strong> Scope, risk, and dates come before verbal promises.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">Step 4 — Decision</div>
-          <div class="row-v"><strong>Yes, revise, or close.</strong> No dragging out dead threads.</div>
-        </div>
+        <div class="row"><div class="row-k">Step 1 — Premise</div><div class="row-v"><strong>Two lines max.</strong> Say what the deal is, why now, and what changes.</div></div>
+        <div class="row"><div class="row-k">Step 2 — Authority</div><div class="row-v"><strong>Real decision-maker.</strong> State who controls budget, distribution, or sign-off.</div></div>
+        <div class="row"><div class="row-k">Step 3 — Terms</div><div class="row-v"><strong>Put it in writing.</strong> Scope, risk, and dates come before verbal promises.</div></div>
+        <div class="row"><div class="row-k">Step 4 — Decision</div><div class="row-v"><strong>Yes, revise, or close.</strong> No dragging out dead threads.</div></div>
       </div>
     </section>
 
     <section id="clauses">
-      <div class="sec-head">
-        <h2>Standing Clauses</h2>
-        <span class="sec-tag">Basic Rules</span>
-      </div>
+      <div class="sec-head"><h2>Standing Clauses</h2><span class="sec-tag">Basic Rules</span></div>
       <div class="rows">
-        <div class="row">
-          <div class="row-k">Confidentiality</div>
-          <div class="row-v">Do not send sensitive files before both sides agree.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">Jurisdiction</div>
-          <div class="row-v">Swedish commercial norms; correspondence anchored in Linköping.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">Division Boundary</div>
-          <div class="row-v">The Commercial Division runs as its own lane; notes on restricted markets like Cuba are informational only, not legal advice.</div>
-        </div>
-        <div class="row">
-          <div class="row-k">No Obligation</div>
-          <div class="row-v">Sending an inquiry does not create a contract, mandate, or duty.</div>
-        </div>
+        <div class="row"><div class="row-k">Confidentiality</div><div class="row-v">Do not send sensitive files before both sides agree.</div></div>
+        <div class="row"><div class="row-k">Jurisdiction</div><div class="row-v">Swedish commercial norms; correspondence anchored in Linköping.</div></div>
+        <div class="row"><div class="row-k">Division Boundary</div><div class="row-v">The Commercial Division runs as its own lane; notes on restricted markets like Cuba are informational only, not legal advice.</div></div>
+        <div class="row"><div class="row-k">No Obligation</div><div class="row-v">Sending an inquiry does not create a contract, mandate, or duty.</div></div>
       </div>
     </section>
 
     <section id="record">
-      <div class="sec-head">
-        <h2>Secondary Notes</h2>
-        <span class="sec-tag">Compact Record</span>
-      </div>
+      <div class="sec-head"><h2>Secondary Notes</h2><span class="sec-tag">Compact Record</span></div>
       <div class="mini-grid">
-        <div class="mini">
-          <strong>Economics</strong>
-          <span>Incentives, trade structure, and capital discipline.</span>
-        </div>
-        <div class="mini">
-          <strong>Capital &amp; Allocation</strong>
-          <span>Long-term compounding focused on beating benchmarks.</span>
-        </div>
-        <div class="mini">
-          <strong>Perimeter</strong>
-          <span>Business mail routing only; no street address or public handles.</span>
-        </div>
+        <div class="mini"><strong>Economics</strong><span>Incentives, trade structure, and capital discipline.</span></div>
+        <div class="mini"><strong>Capital &amp; Allocation</strong><span>Long-term compounding focused on beating benchmarks.</span></div>
+        <div class="mini"><strong>Perimeter</strong><span>Business mail routing only; no street address or public handles.</span></div>
       </div>
     </section>
   </main>
@@ -1026,23 +872,53 @@
       const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
 
-      /* --- NYE Fireworks Canvas --- */
+      /* --- Cursor Spotlight on Cards --- */
+      document.querySelectorAll(".desk-card, .card, .inquiry-panel").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          el.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+
+      /* --- NYE Rockets + Double-Burst Fireworks + Confetti --- */
       const nyeCanvas = document.getElementById("nye-canvas");
       const nyeCtx = nyeCanvas ? nyeCanvas.getContext("2d") : null;
       let rafId = null;
+      let rockets = [];
       let sparks = [];
+      let confetti = [];
       let stars = [];
-      let lastBurst = 0;
+      let lastLaunch = 0;
       let viewW = window.innerWidth;
       let viewH = window.innerHeight;
 
-      function initStars() {
-        stars = Array.from({ length: 56 }, () => ({
+      const PALETTES = [
+        ["#fff5cc", "#f0cf7a", "#c89d32"],
+        ["#ffffff", "#bcd2ff", "#6ea2ff"],
+        ["#ffe29a", "#ff9b54", "#fff5cc"],
+        ["#f7e2ff", "#c8b6ff", "#f0cf7a"]
+      ];
+
+      function initNyeScene() {
+        stars = Array.from({ length: 78 }, () => ({
           x: Math.random(),
-          y: Math.random() * 0.72,
-          r: 0.4 + Math.random() * 1.15,
+          y: Math.random() * 0.78,
+          r: 0.4 + Math.random() * 1.35,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.008 + Math.random() * 0.015
+          speed: 0.012 + Math.random() * 0.02
+        }));
+        confetti = Array.from({ length: 34 }, () => ({
+          x: Math.random() * viewW,
+          y: Math.random() * viewH,
+          w: 3 + Math.random() * 4,
+          h: 5 + Math.random() * 6,
+          vy: 0.45 + Math.random() * 0.75,
+          vx: (Math.random() - 0.5) * 0.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.05,
+          color: ["#f0cf7a", "#fff3cc", "#9bb8f5", "#e2c060"][Math.floor(Math.random() * 4)],
+          alpha: 0.25 + Math.random() * 0.45
         }));
       }
 
@@ -1056,30 +932,54 @@
         nyeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function spawnBurst(cx, cy) {
-        const x = cx ?? viewW * (0.18 + Math.random() * 0.64);
-        const y = cy ?? viewH * (0.14 + Math.random() * 0.30);
-        const palettes = [
-          ["#fff2c6", "#f0cf7a", "#c89d32"],
-          ["#ffffff", "#bcd2ff", "#f0cf7a"],
-          ["#ffe29a", "#e8a85c", "#f9f6ee"]
-        ];
-        const palette = palettes[Math.floor(Math.random() * palettes.length)];
-        const count = 44 + Math.floor(Math.random() * 20);
+      function launchRocket(targetX, targetY) {
+        const startX = targetX !== undefined ? targetX + (Math.random() - 0.5) * 80 : viewW * (0.14 + Math.random() * 0.72);
+        const destY = targetY !== undefined ? targetY : viewH * (0.14 + Math.random() * 0.28);
+        rockets.push({
+          x: startX,
+          y: viewH + 10,
+          vx: targetX !== undefined ? (targetX - startX) * 0.025 : (Math.random() - 0.5) * 1.4,
+          vy: -(9.5 + Math.random() * 3.5),
+          targetY: destY,
+          palette: PALETTES[Math.floor(Math.random() * PALETTES.length)],
+          trail: []
+        });
+      }
 
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
-          const speed = 1.1 + Math.random() * 3.1;
+      function explode(x, y, palette) {
+        const outerCount = 56 + Math.floor(Math.random() * 24);
+        for (let i = 0; i < outerCount; i++) {
+          const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.12;
+          const speed = 1.6 + Math.random() * 3.8;
           sparks.push({
             x, y, px: x, py: y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            drag: 0.984,
-            gravity: 0.036,
+            drag: 0.978,
+            gravity: 0.042,
             life: 1,
             decay: 0.009 + Math.random() * 0.009,
             color: palette[i % palette.length],
-            width: 0.8 + Math.random() * 1.4
+            width: 1 + Math.random() * 1.8,
+            twinkle: Math.random() > 0.45
+          });
+        }
+        // Inner ring
+        const innerCount = 22;
+        for (let i = 0; i < innerCount; i++) {
+          const angle = (Math.PI * 2 * i) / innerCount;
+          const speed = 1.1 + Math.random() * 0.6;
+          sparks.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            drag: 0.97,
+            gravity: 0.03,
+            life: 1,
+            decay: 0.015,
+            color: "#ffffff",
+            width: 1.4,
+            twinkle: false
           });
         }
       }
@@ -1091,34 +991,75 @@
         }
         nyeCtx.clearRect(0, 0, viewW, viewH);
 
+        // Stars
         for (const s of stars) {
           s.phase += s.speed;
-          const alpha = 0.12 + 0.28 * (0.5 + 0.5 * Math.sin(s.phase));
+          const alpha = 0.14 + 0.36 * (0.5 + 0.5 * Math.sin(s.phase));
           nyeCtx.fillStyle = `rgba(249, 246, 238, ${alpha.toFixed(3)})`;
           nyeCtx.beginPath();
           nyeCtx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
           nyeCtx.fill();
         }
 
-        if (ts - lastBurst > 1900) {
-          spawnBurst();
-          lastBurst = ts;
+        // Floating Gold Confetti
+        for (const c of confetti) {
+          c.y += c.vy;
+          c.x += c.vx + Math.sin(c.rot) * 0.35;
+          c.rot += c.vrot;
+          if (c.y > viewH + 12) { c.y = -12; c.x = Math.random() * viewW; }
+          nyeCtx.save();
+          nyeCtx.translate(c.x, c.y);
+          nyeCtx.rotate(c.rot);
+          nyeCtx.globalAlpha = c.alpha;
+          nyeCtx.fillStyle = c.color;
+          nyeCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          nyeCtx.restore();
         }
 
+        // Auto launch rockets
+        if (ts - lastLaunch > 1150) {
+          launchRocket();
+          if (Math.random() > 0.55) launchRocket();
+          lastLaunch = ts;
+        }
+
+        // Rockets
         nyeCtx.globalCompositeOperation = "lighter";
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 9) r.trail.shift();
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.14;
+
+          for (let t = 0; t < r.trail.length; t++) {
+            const p = r.trail[t];
+            nyeCtx.globalAlpha = (t / r.trail.length) * 0.65;
+            nyeCtx.fillStyle = r.palette[0];
+            nyeCtx.beginPath();
+            nyeCtx.arc(p.x, p.y, 1.8 * (t / r.trail.length), 0, Math.PI * 2);
+            nyeCtx.fill();
+          }
+
+          if (r.vy >= -0.6 || r.y <= r.targetY) {
+            explode(r.x, r.y, r.palette);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
-          p.px = p.x;
-          p.py = p.y;
+          p.px = p.x; p.py = p.y;
           p.vx *= p.drag;
           p.vy = p.vy * p.drag + p.gravity;
           p.x += p.vx;
           p.y += p.vy;
           p.life -= p.decay;
-
           if (p.life <= 0) { sparks.splice(i, 1); continue; }
-
-          nyeCtx.globalAlpha = Math.max(0, p.life * 0.78);
+          const flicker = p.twinkle ? (0.55 + 0.45 * Math.sin(ts * 0.03 + i)) : 1;
+          nyeCtx.globalAlpha = Math.max(0, p.life * 0.88 * flicker);
           nyeCtx.strokeStyle = p.color;
           nyeCtx.lineWidth = p.width;
           nyeCtx.lineCap = "round";
@@ -1127,16 +1068,24 @@
           nyeCtx.lineTo(p.x, p.y);
           nyeCtx.stroke();
         }
+
         nyeCtx.globalCompositeOperation = "source-over";
         nyeCtx.globalAlpha = 1;
         rafId = requestAnimationFrame(tickNye);
       }
 
+      // Click anywhere in NYE mode to launch a rocket
+      document.addEventListener("pointerdown", function (e) {
+        if (root.getAttribute("data-theme") !== "nye") return;
+        if (e.target.closest("a, button, input, select, textarea")) return;
+        launchRocket(e.clientX, e.clientY);
+      });
+
       /* --- Xmas Procedural Garland Canvas --- */
       function drawGarland(canvas) {
         const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
         const w = Math.max(200, Math.floor((rect && rect.width) || window.innerWidth));
-        const h = Math.max(40, Math.floor((rect && rect.height) || 52));
+        const h = Math.max(44, Math.floor((rect && rect.height) || 58));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = w * dpr;
         canvas.height = h * dpr;
@@ -1145,33 +1094,37 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
 
-        const greens = ["#0f3a25", "#174d32", "#1f6140", "#29744d"];
-        const step = 10;
-        for (let x = 0; x <= w; x += step) {
-          const sway = Math.sin(x * 0.035) * 4;
+        const greens = ["#0c311f", "#14452c", "#1d5d3d", "#28754e", "#35895d"];
+        for (let x = 0; x <= w; x += 8) {
+          const sway = Math.sin(x * 0.032) * 5;
           const cy = 14 + sway;
-          for (let n = 0; n < 7; n++) {
-            const ang = (Math.PI * 0.15) + Math.random() * (Math.PI * 0.7);
-            const len = 10 + Math.random() * 14;
+          for (let n = 0; n < 9; n++) {
+            const ang = (Math.PI * 0.12) + Math.random() * (Math.PI * 0.76);
+            const len = 11 + Math.random() * 17;
             ctx.strokeStyle = greens[n % greens.length];
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.7;
             ctx.beginPath();
             ctx.moveTo(x, cy);
             ctx.lineTo(x + Math.cos(ang) * len * (Math.random() > 0.5 ? 1 : -1), cy + Math.sin(ang) * len);
             ctx.stroke();
           }
-          if (x % 60 === 0) {
+          if (x % 56 === 0) {
             ctx.fillStyle = "#b8232d";
             ctx.beginPath();
-            ctx.arc(x + 4, cy + 6, 3.2, 0, Math.PI * 2);
-            ctx.arc(x - 2, cy + 8, 2.8, 0, Math.PI * 2);
+            ctx.arc(x + 4, cy + 7, 3.4, 0, Math.PI * 2);
+            ctx.arc(x - 3, cy + 9, 2.9, 0, Math.PI * 2);
+            ctx.arc(x + 1, cy + 12, 2.6, 0, Math.PI * 2);
             ctx.fill();
           }
-          if (x % 90 === 30) {
-            ctx.fillStyle = "rgba(255, 224, 130, 0.92)";
+          if (x % 80 === 24) {
+            ctx.save();
+            ctx.shadowColor = "#ffe28a";
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = "#fff1bd";
             ctx.beginPath();
-            ctx.arc(x, cy + 5, 3, 0, Math.PI * 2);
+            ctx.arc(x, cy + 6, 3.5, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
           }
         }
       }
@@ -1183,44 +1136,30 @@
       /* --- Theme Switcher --- */
       function applyTheme(theme) {
         const valid = THEMES.includes(theme) ? theme : "nye";
-        if (valid === "default") {
-          root.removeAttribute("data-theme");
-        } else {
-          root.setAttribute("data-theme", valid);
-        }
+        if (valid === "default") root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", valid);
         if (toggle) toggle.textContent = LABELS[valid];
 
         if (valid === "nye") {
           resizeNye();
-          if (nyeCtx) {
-            nyeCtx.clearRect(0, 0, viewW, viewH);
-            spawnBurst(viewW * 0.68, viewH * 0.24);
-          }
+          initNyeScene();
+          launchRocket(viewW * 0.7, viewH * 0.24);
           if (!rafId) rafId = requestAnimationFrame(tickNye);
         } else {
-          sparks = [];
+          rockets = []; sparks = [];
           if (nyeCtx) nyeCtx.clearRect(0, 0, viewW, viewH);
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         }
-
-        if (valid === "xmas") {
-          requestAnimationFrame(renderAllGarlands);
-        }
+        if (valid === "xmas") requestAnimationFrame(renderAllGarlands);
       }
 
-      initStars();
       window.addEventListener("resize", function () {
         if (root.getAttribute("data-theme") === "nye") resizeNye();
         if (root.getAttribute("data-theme") === "xmas") renderAllGarlands();
       });
-
       document.addEventListener("visibilitychange", function () {
-        if (document.hidden && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        } else if (!document.hidden && root.getAttribute("data-theme") === "nye" && !rafId) {
-          rafId = requestAnimationFrame(tickNye);
-        }
+        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && root.getAttribute("data-theme") === "nye" && !rafId) rafId = requestAnimationFrame(tickNye);
       });
 
       const rawSaved = localStorage.getItem(STORAGE_KEY);
@@ -1252,7 +1191,6 @@
         appearanceSlot.hidden = !isFemale;
         appearanceSelect.disabled = !isFemale;
       }
-
       genderSelect.addEventListener("change", syncAppearanceField);
       syncAppearanceField();
 
@@ -1264,23 +1202,14 @@
         const gender = genderSelect.value;
         const appearance = gender === "Female" ? appearanceSelect.value : "N/A";
         const note = document.getElementById("req-note").value.trim();
-
-        const payload = {
-          name, email, channel, gender, appearance, note,
-          recipient: "simonwahl.co@gmail.com",
-          source: window.location.href
-        };
+        const payload = { name, email, channel, gender, appearance, note, recipient: "simonwahl.co@gmail.com", source: window.location.href };
 
         submitBtn.disabled = true;
         status.className = "inquiry-status";
         status.textContent = "Sending clearance request...";
 
         try {
-          const res = await fetch(WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
+          const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
           if (!res.ok) throw new Error("Worker returned " + res.status);
           status.className = "inquiry-status ok";
           status.textContent = "Request sent. Clearance is pending review.";
@@ -1288,9 +1217,7 @@
           syncAppearanceField();
         } catch (_err) {
           const subject = encodeURIComponent("Private Access Inquiry — " + name);
-          const body = encodeURIComponent(
-            "Name: " + name + "\nReturn Mail: " + email + "\nChannel: " + channel + "\nGender: " + gender + "\nAppearance: " + appearance + "\nNote: " + note
-          );
+          const body = encodeURIComponent("Name: " + name + "\nReturn Mail: " + email + "\nChannel: " + channel + "\nGender: " + gender + "\nAppearance: " + appearance + "\nNote: " + note);
           status.className = "inquiry-status err";
           status.textContent = "Worker unreachable — opening mail client fallback.";
           window.location.href = "mailto:simonwahl.co@gmail.com?subject=" + subject + "&body=" + body;
