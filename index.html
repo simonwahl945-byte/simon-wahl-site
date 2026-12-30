@@ -1,44 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="xmas">
+<html lang="en" data-theme="nye">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simon Wahl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070605;
-      --panel: #120f0c;
-      --panel-2: #1c1611;
+      --panel: #110e0b;
+      --panel-2: #19140f;
       --ink: #f7f1e6;
       --muted: #b8ab96;
-      --gold: #dbb54a;
-      --gold-dim: rgba(219, 181, 74, 0.28);
+      --gold: #dfb84e;
+      --gold-bright: #f4d67c;
+      --gold-dim: rgba(223, 184, 78, 0.24);
       --crimson: #8f1d24;
-      --glow-1: rgba(219, 181, 74, 0.18);
-      --glow-2: rgba(143, 29, 36, 0.22);
-      --glow-3: rgba(219, 181, 74, 0.11);
-      --btn-grad: linear-gradient(135deg, var(--gold), #a98122);
+      --glow-1: rgba(223, 184, 78, 0.16);
+      --glow-2: rgba(143, 29, 36, 0.18);
+      --glow-3: rgba(223, 184, 78, 0.08);
+      --btn-grad: linear-gradient(135deg, #f2d277 0%, #c89d32 100%);
       --btn-ink: #090705;
-      --quote-bg: linear-gradient(120deg, rgba(219, 181, 74, 0.14), rgba(143, 29, 36, 0.18));
+      --quote-bg: linear-gradient(125deg, rgba(223, 184, 78, 0.12), rgba(143, 29, 36, 0.14));
       --accent-soft: #e27a82;
+      --nav-bg: rgba(7, 6, 5, 0.78);
+      --shadow-gold: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 48px rgba(223, 184, 78, 0.08);
     }
 
-    html[data-theme="xmas"] {
-      --bg: #060d0a;
-      --panel: #0f1c16;
-      --panel-2: #182921;
-      --ink: #fbf6ec;
-      --muted: #c7d1c6;
-      --gold: #e6c15a;
-      --gold-dim: rgba(230, 193, 90, 0.34);
-      --crimson: #a8202a;
-      --glow-1: rgba(168, 32, 42, 0.24);
-      --glow-2: rgba(34, 110, 72, 0.30);
-      --glow-3: rgba(230, 193, 90, 0.16);
-      --btn-grad: linear-gradient(135deg, #a8202a, #6f1219);
-      --btn-ink: #fbf6ec;
-      --quote-bg: linear-gradient(120deg, rgba(168, 32, 42, 0.24), rgba(27, 88, 58, 0.26));
-      --accent-soft: #f2b866;
+    html[data-theme="nye"] {
+      --bg: #04060d;
+      --panel: #090f1d;
+      --panel-2: #10192e;
+      --ink: #f9f6ee;
+      --muted: #b7c3da;
+      --gold: #f0cf7a;
+      --gold-bright: #fff0bd;
+      --gold-dim: rgba(240, 207, 122, 0.28);
+      --crimson: #274382;
+      --glow-1: rgba(240, 207, 122, 0.16);
+      --glow-2: rgba(45, 79, 152, 0.26);
+      --glow-3: rgba(145, 178, 245, 0.11);
+      --btn-grad: linear-gradient(135deg, #fff0bd 0%, #dfb755 55%, #a88228 100%);
+      --btn-ink: #060912;
+      --quote-bg: linear-gradient(125deg, rgba(240, 207, 122, 0.14), rgba(39, 67, 130, 0.24));
+      --accent-soft: #a5c1f8;
+      --nav-bg: rgba(4, 6, 13, 0.8);
+      --shadow-gold: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(240, 207, 122, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,292 +55,303 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, var(--glow-1), transparent 44%),
-        radial-gradient(circle at 12% 38%, var(--glow-2), transparent 42%),
-        radial-gradient(circle at 92% 72%, var(--glow-3), transparent 45%),
+        radial-gradient(ellipse 75% 45% at 50% -5%, var(--glow-1), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 10% 35%, var(--glow-2), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 92% 75%, var(--glow-3), transparent 60%),
         var(--bg);
       color: var(--ink);
-      font-family: "Georgia", "Times New Roman", serif;
-      line-height: 1.65;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
 
+    .nye-canvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    html[data-theme="nye"] .nye-canvas { display: block; }
+
+    .nye-only { display: none; }
+    html[data-theme="nye"] .nye-only { display: inline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nye-canvas { display: none !important; }
+    }
+
     nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 6, 5, 0.85);
+      z-index: 30;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: var(--nav-bg);
       border-bottom: 1px solid var(--gold-dim);
     }
 
-    html[data-theme="xmas"] nav {
-      background: rgba(6, 13, 10, 0.92);
-    }
-
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      gap: 16px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 11px;
-      letter-spacing: 0.18em;
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
     }
 
-    .nav-brand { white-space: nowrap; flex-shrink: 0; }
+    .nav-brand {
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
       align-items: center;
-      gap: 14px 20px;
+      gap: 12px 22px;
       color: var(--muted);
     }
 
-    .nav-links a { white-space: nowrap; }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a {
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
 
     .theme-toggle {
-      padding: 6px 12px;
+      padding: 7px 14px;
       border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold);
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-bright);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
 
     .theme-toggle:hover {
       border-color: var(--gold);
-      background: rgba(230, 193, 90, 0.12);
+      background: rgba(240, 207, 122, 0.14);
+      transform: translateY(-1px);
     }
-
-    /* Genererad barr-/kott-/bär-girlang (canvas, inga bildfiler) */
-    .garland-strip {
-      display: none;
-      width: 100%;
-      height: 54px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--gold-dim);
-      background: linear-gradient(180deg, rgba(6, 13, 10, 0.96), rgba(6, 13, 10, 0.35));
-      line-height: 0;
-    }
-
-    html[data-theme="xmas"] .garland-strip {
-      display: block;
-    }
-
-    .garland-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .portrait-garland {
-      display: none;
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    html[data-theme="xmas"] .portrait-garland {
-      display: block;
-    }
-
-    /* Snöfall */
-    .snow-layer {
-      display: none;
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      overflow: hidden;
-    }
-
-    html[data-theme="xmas"] .snow-layer { display: block; }
-
-    .flake {
-      position: absolute;
-      top: -12px;
-      color: rgba(251, 246, 236, 0.65);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      animation: fall linear infinite;
-      user-select: none;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
-      12% { opacity: 0.75; }
-      88% { opacity: 0.75; }
-      100% { transform: translateY(108vh) translateX(26px); opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .flake { animation: none; display: none; }
-    }
-
-    .xmas-only { display: none; }
-    html[data-theme="xmas"] .xmas-only { display: inline; }
 
     .container {
-      max-width: 1180px;
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     .hero {
-      min-height: 86vh;
+      min-height: 84vh;
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
+      grid-template-columns: 1.28fr 0.86fr;
       align-items: center;
-      gap: 36px;
-      padding: 76px 0;
+      gap: 48px;
+      padding: 78px 0;
       border-bottom: 1px solid var(--gold-dim);
     }
 
-    .hero-copy { display: grid; gap: 22px; }
+    .hero-copy { display: grid; gap: 20px; }
 
     .eyebrow {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 12px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     h1 {
-      font-size: clamp(3.6rem, 10vw, 7.2rem);
+      font-size: clamp(3.8rem, 9.2vw, 6.8rem);
       font-weight: 400;
-      line-height: 0.94;
-      letter-spacing: -0.02em;
-      text-shadow: 0 0 48px rgba(219, 181, 74, 0.28);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      background: linear-gradient(180deg, #ffffff 0%, var(--ink) 55%, var(--gold-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.45));
     }
 
     .lead {
-      max-width: 660px;
-      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      max-width: 600px;
+      font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+      line-height: 1.45;
       color: var(--muted);
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 8px;
       align-items: center;
     }
 
     .btn-gold {
-      padding: 15px 26px;
+      padding: 15px 28px;
       background: var(--btn-grad);
       color: var(--btn-ink);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 12px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      border: 1px solid var(--gold);
-      box-shadow: 0 0 36px rgba(219, 181, 74, 0.24);
+      border: 1px solid rgba(255, 240, 189, 0.45);
+      box-shadow: 0 10px 34px rgba(240, 207, 122, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 40px rgba(240, 207, 122, 0.32);
+    }
+
+    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-line {
       padding: 15px 22px;
       border: 1px solid var(--gold-dim);
-      background: var(--panel);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      background: rgba(12, 16, 28, 0.55);
+      backdrop-filter: blur(8px);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
     }
 
-    .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-line:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
 
     .portrait-frame {
       position: relative;
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      background: linear-gradient(165deg, rgba(240, 207, 122, 0.18), rgba(255, 255, 255, 0.02) 38%, var(--panel) 100%);
       border: 1px solid var(--gold-dim);
-      padding: 14px;
-      box-shadow: 0 0 54px rgba(219, 181, 74, 0.12);
+      padding: 13px;
+      box-shadow: var(--shadow-gold);
     }
 
-    .portrait-media { position: relative; overflow: hidden; }
+    .portrait-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .portrait-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(4, 6, 13, 0.72) 100%);
+      pointer-events: none;
+    }
 
     .portrait-frame img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 18%;
       display: block;
-      filter: contrast(1.06) saturate(0.92);
+      filter: contrast(1.06) saturate(0.95);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .portrait-frame:hover img { transform: scale(1.02); }
 
     .portrait-cap {
       margin-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 10px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .portrait-cap span:last-child { color: var(--gold); }
+    .portrait-cap span:last-child { color: var(--gold-bright); }
 
     .strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       border-bottom: 1px solid var(--gold-dim);
+      background: rgba(9, 15, 29, 0.35);
+      backdrop-filter: blur(8px);
     }
 
-    .strip-item { padding: 26px 24px; border-right: 1px solid var(--gold-dim); }
+    .strip-item { padding: 28px 26px; border-right: 1px solid var(--gold-dim); }
     .strip-item:last-child { border-right: 0; }
 
     .label {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .val { font-size: 1.2rem; }
+    .val { font-size: 1.38rem; }
 
     .sub-link {
       display: inline-block;
-      margin-top: 8px;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.14em;
+      margin-top: 10px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
-      border-bottom: 1px solid rgba(219, 181, 74, 0.45);
-      padding-bottom: 2px;
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .sub-link:hover { color: var(--gold); border-color: var(--gold); }
+    .sub-link:hover { color: var(--gold-bright); border-color: var(--gold); }
 
-    section { padding: 88px 0; border-bottom: 1px solid var(--gold-dim); }
+    section { padding: 92px 0; border-bottom: 1px solid var(--gold-dim); }
 
     .sec-head {
       display: flex;
@@ -339,126 +359,125 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
-    h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 400; }
+    h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 400; letter-spacing: -0.015em; }
 
     .sec-tag {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.22em;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .desks-layout {
       display: grid;
-      grid-template-columns: 0.48fr 1.52fr;
-      gap: 20px;
+      grid-template-columns: 0.46fr 1.54fr;
+      gap: 24px;
       align-items: stretch;
     }
 
     .desk-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
-    .desk-card {
+    .desk-card, .card {
       position: relative;
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      background: linear-gradient(175deg, var(--panel-2) 0%, var(--panel) 100%);
       border: 1px solid var(--gold-dim);
-      padding: 24px;
+      padding: 28px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
       align-content: start;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    html[data-theme="xmas"] .desk-card::before,
-    html[data-theme="xmas"] .card::before {
+    .desk-card:hover, .card:hover {
+      border-color: rgba(240, 207, 122, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .desk-card::before, .card::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 24px;
-      right: 24px;
+      left: 28px;
+      right: 28px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.55;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
     }
 
-    .desk-card h3 { font-size: 1.25rem; font-weight: 400; }
-    .desk-card p { color: var(--muted); font-size: 0.92rem; }
+    .desk-card h3, .card h3 { font-size: 1.48rem; font-weight: 400; }
+    .desk-card p, .card p { color: var(--muted); font-size: 1.08rem; line-height: 1.5; }
 
     .mail-link {
-      color: var(--gold);
-      border-bottom: 1px solid var(--gold);
-      padding-bottom: 2px;
+      color: var(--gold-bright);
+      border-bottom: 1px solid rgba(240, 207, 122, 0.55);
+      padding-bottom: 3px;
       width: fit-content;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      margin-top: 4px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .doctrine-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
 
-    .card {
-      position: relative;
-      background: var(--panel);
-      border: 1px solid var(--gold-dim);
-      padding: 30px;
-      display: grid;
-      gap: 12px;
-    }
-
     .num {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.22em;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       color: var(--gold);
     }
 
-    .card h3 { font-size: 1.4rem; font-weight: 400; }
-    .card p { color: var(--muted); }
-
-    .rows { display: grid; gap: 14px; }
+    .rows { display: grid; gap: 12px; }
 
     .row {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 24px;
-      padding: 24px 26px;
-      background: var(--panel);
+      grid-template-columns: 230px 1fr;
+      gap: 26px;
+      padding: 24px 28px;
+      background: linear-gradient(90deg, rgba(16, 25, 46, 0.55), rgba(9, 15, 29, 0.35));
       border: 1px solid var(--gold-dim);
     }
 
     .row-k {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
-    .row-v { color: var(--muted); }
-    .row-v strong { color: var(--ink); font-weight: 400; }
+    .row-v { color: var(--muted); font-size: 1.14rem; }
+    .row-v strong { color: var(--ink); font-weight: 500; }
 
     .inquiry-panel {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      background: linear-gradient(170deg, var(--panel-2) 0%, var(--panel) 100%);
       border: 1px solid var(--gold-dim);
-      padding: 36px;
+      padding: 40px;
       display: grid;
-      gap: 22px;
+      gap: 24px;
+      box-shadow: var(--shadow-gold);
     }
 
     .inquiry-form {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .field { display: grid; gap: 8px; }
@@ -467,9 +486,10 @@
     .field[hidden] { display: none; }
 
     .field label {
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -478,58 +498,79 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 13px 14px;
-      background: var(--bg);
+      padding: 14px 15px;
+      background: rgba(4, 6, 13, 0.72);
       border: 1px solid var(--gold-dim);
       color: var(--ink);
-      font-family: "Georgia", serif;
-      font-size: 0.98rem;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .field input:focus,
     .field select:focus,
-    .field textarea:focus { outline: none; border-color: var(--gold); }
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(240, 207, 122, 0.12);
+    }
 
     .inquiry-status {
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .inquiry-status.ok { color: var(--gold); }
+    .inquiry-status.ok { color: var(--gold-bright); }
     .inquiry-status.err { color: var(--accent-soft); }
 
     .quote-banner {
+      position: relative;
       background: var(--quote-bg);
       border: 1px solid var(--gold-dim);
-      padding: 44px 36px;
-      font-size: clamp(1.35rem, 3vw, 2.2rem);
-      line-height: 1.35;
+      padding: 52px 44px;
+      font-size: clamp(1.6rem, 3.3vw, 2.55rem);
+      font-style: italic;
+      line-height: 1.28;
+      text-align: center;
     }
 
     .mini-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
 
     .mini {
-      padding: 20px 22px;
+      padding: 24px 26px;
       background: var(--panel);
       border: 1px solid var(--gold-dim);
     }
 
-    .mini strong { display: block; color: var(--gold); font-weight: 400; margin-bottom: 4px; }
-    .mini span { color: var(--muted); font-size: 0.9rem; }
+    .mini strong {
+      display: block;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .mini span { color: var(--muted); font-size: 1.08rem; }
 
     footer {
-      padding: 48px 0 68px;
+      position: relative;
+      z-index: 2;
+      padding: 46px 0 68px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      font-size: 0.92rem;
     }
 
     @media (max-width: 1020px) {
@@ -546,39 +587,30 @@
         gap: 10px;
         padding: 12px 18px;
       }
-
       .nav-links {
         justify-content: center;
         gap: 8px 14px;
         font-size: 10px;
         letter-spacing: 0.14em;
       }
-
-      .hero { min-height: auto; padding: 52px 0 60px; gap: 28px; }
+      .hero { min-height: auto; padding: 54px 0 60px; gap: 32px; }
       .hero-copy { justify-items: center; text-align: center; }
       .lead { margin: 0 auto; }
       .actions { justify-content: center; }
       .desk-grid, .inquiry-form { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; gap: 8px; }
       .strip-item { border-right: 0; border-bottom: 1px solid var(--gold-dim); }
+      .inquiry-panel { padding: 24px; }
+      .quote-banner { padding: 34px 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="snow-layer" aria-hidden="true">
-    <span class="flake" style="left: 6%; font-size: 13px; animation-duration: 12s; animation-delay: -2s;">❄</span>
-    <span class="flake" style="left: 16%; font-size: 10px; animation-duration: 16s; animation-delay: -7s;">•</span>
-    <span class="flake" style="left: 29%; font-size: 14px; animation-duration: 14s; animation-delay: -4s;">❄</span>
-    <span class="flake" style="left: 42%; font-size: 11px; animation-duration: 18s; animation-delay: -11s;">•</span>
-    <span class="flake" style="left: 55%; font-size: 15px; animation-duration: 13s; animation-delay: -6s;">❄</span>
-    <span class="flake" style="left: 68%; font-size: 10px; animation-duration: 17s; animation-delay: -9s;">•</span>
-    <span class="flake" style="left: 81%; font-size: 13px; animation-duration: 15s; animation-delay: -3s;">❄</span>
-    <span class="flake" style="left: 92%; font-size: 11px; animation-duration: 19s; animation-delay: -12s;">•</span>
-  </div>
+  <canvas id="nye-canvas" class="nye-canvas" aria-hidden="true"></canvas>
 
   <nav>
     <div class="nav-inner">
-      <a href="#top" class="nav-brand">Simon Wahl<span class="xmas-only"> ✦</span></a>
+      <a href="#top" class="nav-brand"><span class="nav-dot" aria-hidden="true"></span>Simon Wahl<span class="nye-only"> • 2027</span></a>
       <div class="nav-links">
         <a href="#desks">Desks</a>
         <a href="#commercial-division">Commercial Division</a>
@@ -588,14 +620,11 @@
         <button id="theme-toggle" type="button" class="theme-toggle">Standard Mode</button>
       </div>
     </div>
-    <div class="garland-strip" aria-hidden="true">
-      <canvas class="garland-canvas" data-garland="nav"></canvas>
-    </div>
   </nav>
 
   <header id="top" class="hero container">
     <div class="hero-copy">
-      <div class="eyebrow">Direct Command • Sovereign Channel<span class="xmas-only"> • Winter Edition</span></div>
+      <div class="eyebrow">Direct Command • Sovereign Channel<span class="nye-only"> • Midnight Dispatch</span></div>
       <h1>Simon Wahl</h1>
       <p class="lead">Direct channels, clear economics, and a formal front door built for serious partners.</p>
       <div class="actions">
@@ -606,9 +635,6 @@
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
-        <div class="portrait-garland" aria-hidden="true">
-          <canvas class="garland-canvas" data-garland="portrait-1"></canvas>
-        </div>
         <img
           src="./portrait-02.png"
           alt="Simon Wahl portrait"
@@ -616,7 +642,7 @@
         />
       </div>
       <div class="portrait-cap">
-        <span>Linköping • Sovereign Record<span class="xmas-only"> • Dec Dispatch</span></span>
+        <span>Linköping • Sovereign Record<span class="nye-only"> • NYE ’27</span></span>
         <span>01</span>
       </div>
     </div>
@@ -642,14 +668,11 @@
     <section id="desks">
       <div class="sec-head">
         <h2>Contact Desks</h2>
-        <span class="sec-tag">Direct Routing<span class="xmas-only"> • Holiday Hours Apply</span></span>
+        <span class="sec-tag">Direct Routing<span class="nye-only"> • New Year Hours</span></span>
       </div>
       <div class="desks-layout">
         <div class="portrait-frame">
           <div class="portrait-media">
-            <div class="portrait-garland" aria-hidden="true">
-              <canvas class="garland-canvas" data-garland="portrait-2"></canvas>
-            </div>
             <img
               src="./portrait-01.png"
               alt="Simon Wahl"
@@ -764,8 +787,8 @@
         <span class="sec-tag">Request Private Mail, Phone, or Snap</span>
       </div>
       <div class="inquiry-panel">
-        <p style="color: var(--muted); max-width: 740px;">
-          Private email, phone numbers, and Snapchat are not listed publicly. Fill in the form below to send a clearance request to <strong style="color: var(--ink); font-weight: 400;">simonwahl.co@gmail.com</strong>.
+        <p style="color: var(--muted); max-width: 740px; font-size: 1.15rem;">
+          Private email, phone numbers, and Snapchat are not listed publicly. Fill in the form below to send a clearance request to <strong style="color: var(--ink); font-weight: 500;">simonwahl.co@gmail.com</strong>.
         </p>
         <form id="access-form" class="inquiry-form">
           <div class="field">
@@ -821,7 +844,7 @@
     </section>
 
     <div class="quote-banner">
-      “Authority is not announced in footnotes; it is felt in how little needs to be explained.”<span class="xmas-only"> — Season’s greetings.</span>
+      “Authority is not announced in footnotes; it is felt in how little needs to be explained.”
     </div>
 
     <section id="protocol">
@@ -897,163 +920,176 @@
   </main>
 
   <footer class="container">
-    <div>Simon Wahl<span class="xmas-only"> • God Jul</span></div>
+    <div>Simon Wahl</div>
     <div><a href="mailto:simonwahl.co@gmail.com">simonwahl.co@gmail.com</a> • Linköping, Sweden</div>
   </footer>
 
   <script>
     (function () {
-      function seededRand(seed) {
-        let s = seed % 2147483647;
-        if (s <= 0) s += 2147483646;
-        return function () {
-          s = (s * 16807) % 2147483647;
-          return (s - 1) / 2147483646;
-        };
-      }
-
-      function drawGarland(canvas, seedOffset) {
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width < 10 || rect.height < 10) return;
-
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.round(rect.width);
-        const h = Math.round(rect.height);
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-
-        const ctx = canvas.getContext("2d");
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
-
-        const rand = seededRand(1337 + seedOffset * 97);
-        const midY = h * 0.34;
-        const step = 12;
-
-        // 1. Mörk kärna längs överkant så girlangen känns tät
-        ctx.lineCap = "round";
-        for (let x = -10; x <= w + 10; x += 8) {
-          const y = midY + Math.sin(x * 0.045) * 3.2;
-          ctx.fillStyle = "rgba(10, 36, 22, 0.9)";
-          ctx.beginPath();
-          ctx.ellipse(x, y, 16, 11 + rand() * 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 2. Hundratals spretiga granbarr i lager (mörk -> ljus -> frost)
-        for (let x = -12; x <= w + 12; x += step * 0.32) {
-          const baseY = midY + Math.sin(x * 0.045) * 3.5 + (rand() - 0.5) * 7;
-          const needles = 7;
-          for (let i = 0; i < needles; i++) {
-            const angle = Math.PI * 0.08 + rand() * Math.PI * 0.84;
-            const len = 14 + rand() * (h * 0.42);
-            const ex = x + Math.cos(angle) * len * 0.88;
-            const ey = baseY + Math.sin(angle) * len;
-
-            const shade = rand();
-            if (shade < 0.36) ctx.strokeStyle = "#16462d";
-            else if (shade < 0.72) ctx.strokeStyle = "#266e46";
-            else if (shade < 0.9) ctx.strokeStyle = "#3c8f60";
-            else ctx.strokeStyle = "rgba(220, 236, 226, 0.72)"; // frostspets
-
-            ctx.lineWidth = shade > 0.9 ? 1.1 : 1.5;
-            ctx.beginPath();
-            ctx.moveTo(x, baseY);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
-          }
-        }
-
-        // 3. Små kottar
-        for (let x = 36; x < w - 20; x += 118 + Math.round(rand() * 44)) {
-          const cy = midY + 9 + rand() * 11;
-          ctx.save();
-          ctx.translate(x, cy);
-          ctx.rotate((rand() - 0.5) * 0.7);
-          ctx.fillStyle = "#5a3922";
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 7, 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#b98a5b";
-          ctx.lineWidth = 0.9;
-          for (let r = -6; r <= 6; r += 3.5) {
-            ctx.beginPath();
-            ctx.arc(0, r, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        // 4. Röda bärkluster
-        for (let x = 24; x < w - 16; x += 82 + Math.round(rand() * 34)) {
-          const bx = x;
-          const by = midY + 8 + rand() * 12;
-          for (let b = 0; b < 4; b++) {
-            const ox = (rand() - 0.5) * 10;
-            const oy = (rand() - 0.5) * 8;
-            ctx.fillStyle = b % 2 === 0 ? "#c81d2a" : "#9c111c";
-            ctx.beginPath();
-            ctx.arc(bx + ox, by + oy, 3.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "rgba(255,255,255,0.45)";
-            ctx.beginPath();
-            ctx.arc(bx + ox - 1, by + oy - 1, 0.9, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        // 5. Varma små ljuspunkter
-        for (let x = 18; x < w - 10; x += 58 + Math.round(rand() * 28)) {
-          const lx = x;
-          const ly = midY + 6 + rand() * 16;
-          const grad = ctx.createRadialGradient(lx, ly, 0.5, lx, ly, 12);
-          grad.addColorStop(0, "rgba(255, 246, 200, 1)");
-          grad.addColorStop(0.28, "rgba(255, 204, 84, 0.78)");
-          grad.addColorStop(1, "rgba(255, 204, 84, 0)");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(lx, ly, 12, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      function renderAllGarlands() {
-        if (document.documentElement.getAttribute("data-theme") !== "xmas") return;
-        document.querySelectorAll(".garland-canvas").forEach(function (canvas, idx) {
-          drawGarland(canvas, idx + 1);
-        });
-      }
-
       const STORAGE_KEY = "simonwahl_theme";
-      const toggleBtn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const canvas = document.getElementById("nye-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+
+      let rafId = null;
+      let sparks = [];
+      let stars = [];
+      let lastBurst = 0;
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+
+      function initStars() {
+        stars = Array.from({ length: 56 }, () => ({
+          x: Math.random(),
+          y: Math.random() * 0.72,
+          r: 0.4 + Math.random() * 1.15,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.008 + Math.random() * 0.015
+        }));
+      }
+
+      function resize() {
+        if (!canvas || !ctx) return;
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnBurst(cx, cy) {
+        const x = cx ?? viewW * (0.18 + Math.random() * 0.64);
+        const y = cy ?? viewH * (0.14 + Math.random() * 0.30);
+        const palettes = [
+          ["#fff2c6", "#f0cf7a", "#c89d32"],
+          ["#ffffff", "#bcd2ff", "#f0cf7a"],
+          ["#ffe29a", "#e8a85c", "#f9f6ee"]
+        ];
+        const palette = palettes[Math.floor(Math.random() * palettes.length)];
+        const count = 44 + Math.floor(Math.random() * 20);
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+          const speed = 1.1 + Math.random() * 3.1;
+          const color = palette[i % palette.length];
+          sparks.push({
+            x,
+            y,
+            px: x,
+            py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            drag: 0.984,
+            gravity: 0.036,
+            life: 1,
+            decay: 0.009 + Math.random() * 0.009,
+            color,
+            width: 0.8 + Math.random() * 1.4
+          });
+        }
+      }
+
+      function tick(ts) {
+        if (!ctx || !canvas || root.getAttribute("data-theme") !== "nye") {
+          rafId = null;
+          return;
+        }
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "rgba(4, 6, 13, 0.24)";
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.12 + 0.28 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(249, 246, 238, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (ts - lastBurst > 1900) {
+          spawnBurst();
+          lastBurst = ts;
+        }
+
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.px = p.x;
+          p.py = p.y;
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.life * 0.72);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.width;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(tick);
+      }
 
       function applyTheme(theme) {
-        const isXmas = theme === "xmas";
-        document.documentElement.setAttribute("data-theme", isXmas ? "xmas" : "default");
-        if (toggleBtn) toggleBtn.textContent = isXmas ? "Standard Mode" : "Xmas Mode";
-        if (isXmas) requestAnimationFrame(renderAllGarlands);
+        if (theme === "nye") {
+          root.setAttribute("data-theme", "nye");
+          if (toggle) toggle.textContent = "Standard Mode";
+          resize();
+          if (ctx) {
+            ctx.clearRect(0, 0, viewW, viewH);
+            spawnBurst(viewW * 0.68, viewH * 0.24);
+          }
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else {
+          root.removeAttribute("data-theme");
+          if (toggle) toggle.textContent = "NYE Mode";
+          sparks = [];
+          if (ctx) ctx.clearRect(0, 0, viewW, viewH);
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
       }
 
-      const saved = localStorage.getItem(STORAGE_KEY);
-      applyTheme(saved === "default" ? "default" : "xmas");
-
-      let resizeTimer;
-      window.addEventListener("resize", function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(renderAllGarlands, 120);
+      initStars();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && root.getAttribute("data-theme") === "nye" && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
       });
 
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          const current = document.documentElement.getAttribute("data-theme");
-          const next = current === "xmas" ? "default" : "xmas";
+      const saved = localStorage.getItem(STORAGE_KEY) || "nye";
+      applyTheme(saved);
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          const next = root.getAttribute("data-theme") === "nye" ? "default" : "nye";
           localStorage.setItem(STORAGE_KEY, next);
           applyTheme(next);
         });
       }
-    })();
 
-    (function () {
       const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
       const form = document.getElementById("access-form");
       const submitBtn = document.getElementById("access-submit");
@@ -1089,7 +1125,7 @@
 
         submitBtn.disabled = true;
         status.className = "inquiry-status";
-        status.textContent = "Dispatching request via Worker…";
+        status.textContent = "Sending clearance request...";
 
         try {
           const res = await fetch(WORKER_URL, {
@@ -1097,23 +1133,18 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error("Worker returned HTTP " + res.status);
+          if (!res.ok) throw new Error("Worker returned " + res.status);
           status.className = "inquiry-status ok";
-          status.textContent = "Inquiry dispatched to simonwahl.co@gmail.com.";
+          status.textContent = "Request sent. Clearance is pending review.";
           form.reset();
           syncAppearanceField();
-        } catch (err) {
-          const subject = encodeURIComponent("Private Access Inquiry — " + channel);
+        } catch (_err) {
+          const subject = encodeURIComponent("Private Access Inquiry — " + name);
           const body = encodeURIComponent(
-            "Full Name: " + name + "\n" +
-            "Return Mail: " + email + "\n" +
-            "Contact Channel: " + channel + "\n" +
-            "Gender: " + gender + "\n" +
-            (gender === "Female" ? "Visual Presentation Index: " + appearance + "\n" : "") +
-            "\nReason for Access:\n" + note
+            "Name: " + name + "\nReturn Mail: " + email + "\nChannel: " + channel + "\nGender: " + gender + "\nAppearance: " + appearance + "\nNote: " + note
           );
           status.className = "inquiry-status err";
-          status.textContent = "Worker unavailable — opening mail client fallback…";
+          status.textContent = "Worker unreachable — opening mail client fallback.";
           window.location.href = "mailto:simonwahl.co@gmail.com?subject=" + subject + "&body=" + body;
         } finally {
           submitBtn.disabled = false;
