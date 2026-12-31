@@ -99,7 +99,7 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 1;
+      z-index: 25;
     }
     html[data-theme="nye"] .nye-canvas { display: block; }
 
@@ -664,7 +664,7 @@
         <a class="btn-line" href="https://calendar.app.google/BVHC9W6Tb44rycUR9" target="_blank" rel="noopener">Request Audience</a>
         <a class="btn-line" href="#private-inquiry">Private Access Inquiry</a>
       </div>
-      <span class="nye-hint">✦ Click anywhere to launch fireworks</span>
+      <span class="nye-hint">✦ Click or tap anywhere to launch fireworks to that exact point</span>
     </div>
     <div class="portrait-frame">
       <div class="portrait-media">
@@ -929,24 +929,35 @@
 
       function launchRocket(targetX, targetY) {
         const isClick = targetX !== undefined && targetY !== undefined;
-        const startX = isClick ? targetX + (Math.random() - 0.5) * 32 : viewW * (0.14 + Math.random() * 0.72);
-        const destX = isClick ? targetX : startX + (Math.random() - 0.5) * 80;
-        const destY = isClick ? targetY : viewH * (0.14 + Math.random() * 0.28);
+        const startY = viewH + 14;
+        const startX = isClick
+          ? Math.max(16, Math.min(viewW - 16, targetX + (Math.random() - 0.5) * 36))
+          : viewW * (0.14 + Math.random() * 0.72);
+        const destX = isClick
+          ? Math.max(8, Math.min(viewW - 8, targetX))
+          : Math.max(40, Math.min(viewW - 40, startX + (Math.random() - 0.5) * 90));
+        const destY = isClick
+          ? Math.max(12, Math.min(viewH - 12, targetY))
+          : viewH * (0.08 + Math.random() * 0.26);
 
-        const gravity = 0.14;
-        const frames = isClick ? Math.max(20, Math.min(40, Math.round((viewH - destY) / 16))) : 48;
-        const vx = (destX - startX) / frames;
-        const vy = (destY - (viewH + 10) - 0.5 * gravity * frames * frames) / frames;
+        const dist = Math.hypot(destX - startX, startY - destY);
+        const duration = isClick
+          ? Math.max(240, Math.min(560, dist * 0.55))
+          : Math.max(650, Math.min(1150, dist * 1.1));
 
         if (isClick) {
           rings.push({ x: destX, y: destY, r: 4, life: 1 });
         }
 
         rockets.push({
-          x: startX, y: viewH + 10,
-          destX, destY,
-          vx, vy, gravity,
-          framesLeft: frames,
+          startX,
+          startY,
+          destX,
+          destY,
+          x: startX,
+          y: startY,
+          startTime: performance.now(),
+          duration,
           palette: PALETTES[Math.floor(Math.random() * PALETTES.length)],
           trail: []
         });
@@ -1042,23 +1053,26 @@
 
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
+          const rawT = Math.min(1, (performance.now() - r.startTime) / r.duration);
+          const eased = 1 - Math.pow(1 - rawT, 2.2);
+
+          r.x = r.startX + (r.destX - r.startX) * eased;
+          r.y = r.startY + (r.destY - r.startY) * eased;
+
           r.trail.push({ x: r.x, y: r.y });
-          if (r.trail.length > 10) r.trail.shift();
-          r.x += r.vx;
-          r.y += r.vy;
-          r.vy += r.gravity;
-          r.framesLeft--;
+          if (r.trail.length > 12) r.trail.shift();
 
           for (let t = 0; t < r.trail.length; t++) {
             const p = r.trail[t];
-            nyeCtx.globalAlpha = (t / r.trail.length) * 0.72;
+            const ratio = (t + 1) / r.trail.length;
+            nyeCtx.globalAlpha = ratio * 0.75;
             nyeCtx.fillStyle = r.palette[0];
             nyeCtx.beginPath();
-            nyeCtx.arc(p.x, p.y, 2 * (t / r.trail.length), 0, Math.PI * 2);
+            nyeCtx.arc(p.x, p.y, 2.4 * ratio, 0, Math.PI * 2);
             nyeCtx.fill();
           }
 
-          if (r.framesLeft <= 0) {
+          if (rawT >= 1) {
             explode(r.destX, r.destY, r.palette);
             rockets.splice(i, 1);
           }
