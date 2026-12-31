@@ -92,7 +92,6 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* NYE Fireworks Canvas */
     .nye-canvas {
       display: none;
       position: fixed;
@@ -104,7 +103,6 @@
     }
     html[data-theme="nye"] .nye-canvas { display: block; }
 
-    /* Xmas Snow & Garland */
     .snow-layer {
       display: none;
       pointer-events: none;
@@ -165,7 +163,6 @@
       .nye-canvas, .flake { display: none !important; animation: none !important; }
     }
 
-    /* Animated subtle shimmer border on hero title in NYE */
     @keyframes titleGlow {
       0%, 100% { filter: drop-shadow(0 12px 32px rgba(240, 207, 122, 0.22)); }
       50% { filter: drop-shadow(0 12px 46px rgba(255, 240, 189, 0.42)); }
@@ -447,7 +444,6 @@
     .desks-layout { display: grid; grid-template-columns: 0.46fr 1.54fr; gap: 24px; align-items: stretch; }
     .desk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
-    /* Interactive Spotlight Cards */
     .desk-card, .card, .inquiry-panel {
       position: relative;
       overflow: hidden;
@@ -872,7 +868,6 @@
       const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
 
-      /* --- Cursor Spotlight on Cards --- */
       document.querySelectorAll(".desk-card, .card, .inquiry-panel").forEach((el) => {
         el.addEventListener("pointermove", (e) => {
           const r = el.getBoundingClientRect();
@@ -881,12 +876,12 @@
         });
       });
 
-      /* --- NYE Rockets + Double-Burst Fireworks + Confetti --- */
       const nyeCanvas = document.getElementById("nye-canvas");
       const nyeCtx = nyeCanvas ? nyeCanvas.getContext("2d") : null;
       let rafId = null;
       let rockets = [];
       let sparks = [];
+      let rings = [];
       let confetti = [];
       let stars = [];
       let lastLaunch = 0;
@@ -933,24 +928,35 @@
       }
 
       function launchRocket(targetX, targetY) {
-        const startX = targetX !== undefined ? targetX + (Math.random() - 0.5) * 80 : viewW * (0.14 + Math.random() * 0.72);
-        const destY = targetY !== undefined ? targetY : viewH * (0.14 + Math.random() * 0.28);
+        const isClick = targetX !== undefined && targetY !== undefined;
+        const startX = isClick ? targetX + (Math.random() - 0.5) * 32 : viewW * (0.14 + Math.random() * 0.72);
+        const destX = isClick ? targetX : startX + (Math.random() - 0.5) * 80;
+        const destY = isClick ? targetY : viewH * (0.14 + Math.random() * 0.28);
+
+        const gravity = 0.14;
+        const frames = isClick ? Math.max(20, Math.min(40, Math.round((viewH - destY) / 16))) : 48;
+        const vx = (destX - startX) / frames;
+        const vy = (destY - (viewH + 10) - 0.5 * gravity * frames * frames) / frames;
+
+        if (isClick) {
+          rings.push({ x: destX, y: destY, r: 4, life: 1 });
+        }
+
         rockets.push({
-          x: startX,
-          y: viewH + 10,
-          vx: targetX !== undefined ? (targetX - startX) * 0.025 : (Math.random() - 0.5) * 1.4,
-          vy: -(9.5 + Math.random() * 3.5),
-          targetY: destY,
+          x: startX, y: viewH + 10,
+          destX, destY,
+          vx, vy, gravity,
+          framesLeft: frames,
           palette: PALETTES[Math.floor(Math.random() * PALETTES.length)],
           trail: []
         });
       }
 
       function explode(x, y, palette) {
-        const outerCount = 56 + Math.floor(Math.random() * 24);
+        const outerCount = 62 + Math.floor(Math.random() * 24);
         for (let i = 0; i < outerCount; i++) {
           const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.12;
-          const speed = 1.6 + Math.random() * 3.8;
+          const speed = 1.6 + Math.random() * 3.9;
           sparks.push({
             x, y, px: x, py: y,
             vx: Math.cos(angle) * speed,
@@ -964,8 +970,7 @@
             twinkle: Math.random() > 0.45
           });
         }
-        // Inner ring
-        const innerCount = 22;
+        const innerCount = 24;
         for (let i = 0; i < innerCount; i++) {
           const angle = (Math.PI * 2 * i) / innerCount;
           const speed = 1.1 + Math.random() * 0.6;
@@ -991,7 +996,6 @@
         }
         nyeCtx.clearRect(0, 0, viewW, viewH);
 
-        // Stars
         for (const s of stars) {
           s.phase += s.speed;
           const alpha = 0.14 + 0.36 * (0.5 + 0.5 * Math.sin(s.phase));
@@ -1001,7 +1005,6 @@
           nyeCtx.fill();
         }
 
-        // Floating Gold Confetti
         for (const c of confetti) {
           c.y += c.vy;
           c.x += c.vx + Math.sin(c.rot) * 0.35;
@@ -1016,39 +1019,51 @@
           nyeCtx.restore();
         }
 
-        // Auto launch rockets
         if (ts - lastLaunch > 1150) {
           launchRocket();
           if (Math.random() > 0.55) launchRocket();
           lastLaunch = ts;
         }
 
-        // Rockets
         nyeCtx.globalCompositeOperation = "lighter";
+
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.r += 1.8;
+          rg.life -= 0.045;
+          if (rg.life <= 0) { rings.splice(i, 1); continue; }
+          nyeCtx.globalAlpha = rg.life * 0.7;
+          nyeCtx.strokeStyle = "#fff0bd";
+          nyeCtx.lineWidth = 1.4;
+          nyeCtx.beginPath();
+          nyeCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          nyeCtx.stroke();
+        }
+
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.trail.push({ x: r.x, y: r.y });
-          if (r.trail.length > 9) r.trail.shift();
+          if (r.trail.length > 10) r.trail.shift();
           r.x += r.vx;
           r.y += r.vy;
-          r.vy += 0.14;
+          r.vy += r.gravity;
+          r.framesLeft--;
 
           for (let t = 0; t < r.trail.length; t++) {
             const p = r.trail[t];
-            nyeCtx.globalAlpha = (t / r.trail.length) * 0.65;
+            nyeCtx.globalAlpha = (t / r.trail.length) * 0.72;
             nyeCtx.fillStyle = r.palette[0];
             nyeCtx.beginPath();
-            nyeCtx.arc(p.x, p.y, 1.8 * (t / r.trail.length), 0, Math.PI * 2);
+            nyeCtx.arc(p.x, p.y, 2 * (t / r.trail.length), 0, Math.PI * 2);
             nyeCtx.fill();
           }
 
-          if (r.vy >= -0.6 || r.y <= r.targetY) {
-            explode(r.x, r.y, r.palette);
+          if (r.framesLeft <= 0) {
+            explode(r.destX, r.destY, r.palette);
             rockets.splice(i, 1);
           }
         }
 
-        // Sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
           p.px = p.x; p.py = p.y;
@@ -1074,14 +1089,12 @@
         rafId = requestAnimationFrame(tickNye);
       }
 
-      // Click anywhere in NYE mode to launch a rocket
       document.addEventListener("pointerdown", function (e) {
         if (root.getAttribute("data-theme") !== "nye") return;
         if (e.target.closest("a, button, input, select, textarea")) return;
         launchRocket(e.clientX, e.clientY);
       });
 
-      /* --- Xmas Procedural Garland Canvas --- */
       function drawGarland(canvas) {
         const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
         const w = Math.max(200, Math.floor((rect && rect.width) || window.innerWidth));
@@ -1133,7 +1146,6 @@
         document.querySelectorAll(".garland-canvas").forEach(drawGarland);
       }
 
-      /* --- Theme Switcher --- */
       function applyTheme(theme) {
         const valid = THEMES.includes(theme) ? theme : "nye";
         if (valid === "default") root.removeAttribute("data-theme");
@@ -1146,7 +1158,7 @@
           launchRocket(viewW * 0.7, viewH * 0.24);
           if (!rafId) rafId = requestAnimationFrame(tickNye);
         } else {
-          rockets = []; sparks = [];
+          rockets = []; sparks = []; rings = [];
           if (nyeCtx) nyeCtx.clearRect(0, 0, viewW, viewH);
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         }
@@ -1176,7 +1188,6 @@
         });
       }
 
-      /* --- Access Inquiry Form --- */
       const WORKER_URL = "https://simonwahl.simonwahl945.workers.dev";
       const form = document.getElementById("access-form");
       const submitBtn = document.getElementById("access-submit");
